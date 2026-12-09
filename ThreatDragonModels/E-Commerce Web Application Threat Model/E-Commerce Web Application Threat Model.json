@@ -5,7 +5,7 @@
   "summary": {
     "title": "E-Commerce Web Application Threat Model",
     "owner": "Phan Phúc Chánh (s4134508)",
-    "description": "",
+    "description": "Python (Flask) e-commerce security prototype demonstrating Union-Based SQLi, Stored XSS, OS Command Injection, IDOR, and CSRF alongside STRIDE threat modeling and Defense-in-Depth mitigations.",
     "id": 0
   },
   "detail": {
