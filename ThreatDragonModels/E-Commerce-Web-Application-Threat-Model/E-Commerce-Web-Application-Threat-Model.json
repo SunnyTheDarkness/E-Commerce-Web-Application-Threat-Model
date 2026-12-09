@@ -24,8 +24,8 @@
         "cells": [
           {
             "position": {
-              "x": -730.0000000000005,
-              "y": -2480
+              "x": -730,
+              "y": -2475
             },
             "size": {
               "width": 190,
@@ -75,7 +75,10 @@
               "description": "",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
-              "crossingFlows": [],
+              "crossingFlows": [
+                "2e5bfae7-ac78-48b5-9cea-63f2894a68b1",
+                "ba815175-7131-486d-996a-fc05c1ed72e9"
+              ],
               "containedElements": [
                 "921f3cb6-0f68-427a-be7e-325bd73c3b40",
                 "e3fdcbb7-4186-4798-9233-945c633342dc"
@@ -447,82 +450,6 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "POST /login,\n/account/update\n[A04] [T05] [C05]",
-              "description": "A04 - Account email and shipping address\nC05 - Anti-CSFR token and Samsite cookies",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "468bc3c2-0029-4699-b98b-6879dfd25cdb",
-                  "title": "CSRF",
-                  "status": "Open",
-                  "severity": "Medium",
-                  "type": "Tampering",
-                  "description": "Provide a description for this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 6,
-                  "score": ""
-                }
-              ],
-              "trustBoundaryIds": [],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "POST /login,\n/account/update\n[A04] [T05] [C05]"
-            ],
-            "id": "65906962-75c6-43f1-a423-df678ccf0f71",
-            "source": {
-              "x": -530,
-              "y": -2420
-            },
-            "target": {
-              "cell": "12d7b9fc-da9d-4007-853b-8a816a485c19",
-              "port": "99d5eaa4-f2e0-4408-9df8-9fe55613fb9b"
-            },
-            "vertices": [
-              {
-                "x": -420,
-                "y": -2440
-              },
-              {
-                "x": -383,
-                "y": -2420
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
                 "stroke": "#333333",
                 "targetMarker": {
                   "name": "block"
@@ -720,154 +647,6 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Raw SQL (LIKE)\n[A02] [T01] [C01]",
-              "description": "A02 - Product and review data\nT01 - Union-based SQLi\nC01 - Parameterized queries and least-privilege DB user",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "f5e83c45-32b9-4fd6-81d0-ff13d2cee3fd",
-                  "title": "Union-based SQLi",
-                  "status": "Open",
-                  "severity": "Critical",
-                  "type": "Tampering",
-                  "description": "Provide a description for this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 10,
-                  "score": ""
-                }
-              ],
-              "trustBoundaryIds": [],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "Raw SQL (LIKE)\n[A02] [T01] [C01]"
-            ],
-            "id": "8f31df59-2f7a-4b42-8433-b3cebe66b5e0",
-            "source": {
-              "x": -210,
-              "y": -2300
-            },
-            "target": {
-              "x": -30,
-              "y": -2300
-            },
-            "vertices": [
-              {
-                "x": -120,
-                "y": -2330
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Raw SQL (login)\n[A01] [T01] [C01]",
-              "description": "A01 - Credentials and session token\nT01 - Union-based SQLi\n\tParameterized queries and least-privilege DB user",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "b9d8f77f-94c8-45e9-b60b-a7c3ac3c2345",
-                  "title": "\tUnion-based SQLi",
-                  "status": "Open",
-                  "severity": "Medium",
-                  "type": "Information disclosure",
-                  "description": "Provide a description for this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 8,
-                  "score": ""
-                }
-              ],
-              "trustBoundaryIds": [],
-              "threatFrequency": {
-                "tampering": 0,
-                "informationDisclosure": 2,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "Raw SQL (login)\n[A01] [T01] [C01]"
-            ],
-            "id": "10b1e3e8-00aa-433b-a9f6-f7a18f8b6063",
-            "source": {
-              "x": -210,
-              "y": -2420
-            },
-            "target": {
-              "x": -40,
-              "y": -2420
-            },
-            "vertices": [
-              {
-                "x": -130,
-                "y": -2460
-              },
-              {
-                "x": -100,
-                "y": -2460
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
               "name": "Rows + reviews\n[A01] [T01]",
               "description": "A01 - Credentials and session token\nT01 - Union-based SQLi",
               "outOfScope": false,
@@ -920,82 +699,6 @@
               {
                 "x": -160,
                 "y": -2250
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "GET /orders/<id>\n[A03] [T04] [C04]",
-              "description": "A03 - Order records and customer PII\nT04 - IDOR\nC04 - Server-side ownership check on every order lookup",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "dee4cde0-c1e8-4390-9377-0a1d02133cee",
-                  "title": "IDOR",
-                  "status": "Open",
-                  "severity": "Medium",
-                  "type": "Information disclosure",
-                  "description": "Provide a description for this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 13,
-                  "score": ""
-                }
-              ],
-              "trustBoundaryIds": [],
-              "threatFrequency": {
-                "tampering": 0,
-                "informationDisclosure": 1,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "GET /orders/<id>\n[A03] [T04] [C04]"
-            ],
-            "id": "40be3f1f-6645-4191-a63d-783d116dc217",
-            "source": {
-              "x": -530,
-              "y": -2200
-            },
-            "target": {
-              "cell": "424f1eba-3e23-48b2-a10d-22c1386c211b",
-              "port": "99d5eaa4-f2e0-4408-9df8-9fe55613fb9b"
-            },
-            "vertices": [
-              {
-                "x": -460,
-                "y": -2230
-              },
-              {
-                "x": -410,
-                "y": -2210
               }
             ]
           },
@@ -1163,82 +866,6 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "CLI command +\nfilename\n[A05] [T03] [C03]",
-              "description": "A05 - Invoice PDFs and host OS\nT03 - OS command injection\nC03 - subprocess with no shell, plus a filename allow-list",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "77d7866c-b626-4311-90db-3728bf0b58c6",
-                  "title": "OS command injection",
-                  "status": "Open",
-                  "severity": "High",
-                  "type": "Tampering",
-                  "description": "Provide a description for this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 15,
-                  "score": ""
-                }
-              ],
-              "trustBoundaryIds": [],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "CLI command +\nfilename\n[A05] [T03] [C03]"
-            ],
-            "id": "4c166ae2-97e8-413b-91c9-52d0fe796a2b",
-            "source": {
-              "x": -210,
-              "y": -2050
-            },
-            "target": {
-              "x": -30,
-              "y": -2060
-            },
-            "vertices": [
-              {
-                "x": -120,
-                "y": -2080
-              },
-              {
-                "x": -60,
-                "y": -2080
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
                 "stroke": "#333333",
                 "targetMarker": {
                   "name": "block"
@@ -1283,62 +910,6 @@
             "vertices": [
               {
                 "x": -440,
-                "y": -2010
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Generated PDF\n[A05]",
-              "description": "A05 - Invoice PDFs and host OS",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "Generated PDF\n[A05]"
-            ],
-            "id": "ba815175-7131-486d-996a-fc05c1ed72e9",
-            "source": {
-              "x": -30,
-              "y": -2040
-            },
-            "target": {
-              "cell": "51e9c248-80fc-40c8-9497-b4eb5d1a6d2a",
-              "port": "048e74d1-83b6-46a1-be5d-e1def9bcdf6d"
-            },
-            "vertices": [
-              {
-                "x": -110,
-                "y": -2010
-              },
-              {
-                "x": -170,
                 "y": -2010
               }
             ]
@@ -1416,6 +987,425 @@
             ]
           },
           {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "POST /login,\n/account/update\n[A04] [T05] ",
+              "description": "A04 - Account email and shipping address\n",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "468bc3c2-0029-4699-b98b-6879dfd25cdb",
+                  "title": "CSRF",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Provide a description for this threat",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 6,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "POST /login,\n/account/update\n[A04] [T05] "
+            ],
+            "id": "65906962-75c6-43f1-a423-df678ccf0f71",
+            "source": {
+              "x": -530,
+              "y": -2420
+            },
+            "target": {
+              "cell": "12d7b9fc-da9d-4007-853b-8a816a485c19",
+              "port": "99d5eaa4-f2e0-4408-9df8-9fe55613fb9b"
+            },
+            "vertices": [
+              {
+                "x": -420,
+                "y": -2440
+              },
+              {
+                "x": -383,
+                "y": -2420
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Raw SQL (login)\n[A01] [T01]",
+              "description": "A01 - Credentials and session token\nT01 - Union-based SQLi\n",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "b9d8f77f-94c8-45e9-b60b-a7c3ac3c2345",
+                  "title": "\tUnion-based SQLi",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Provide a description for this threat",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 8,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 2,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Raw SQL (login)\n[A01] [T01]"
+            ],
+            "id": "10b1e3e8-00aa-433b-a9f6-f7a18f8b6063",
+            "source": {
+              "x": -210,
+              "y": -2420
+            },
+            "target": {
+              "x": -40,
+              "y": -2420
+            },
+            "vertices": [
+              {
+                "x": -130,
+                "y": -2460
+              },
+              {
+                "x": -100,
+                "y": -2460
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Raw SQL (LIKE)\n[A02] [T01] ",
+              "description": "A02 - Product and review data\nT01 - Union-based SQLi",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "f5e83c45-32b9-4fd6-81d0-ff13d2cee3fd",
+                  "title": "Union-based SQLi",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "Provide a description for this threat",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 10,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Raw SQL (LIKE)\n[A02] [T01] "
+            ],
+            "id": "8f31df59-2f7a-4b42-8433-b3cebe66b5e0",
+            "source": {
+              "x": -210,
+              "y": -2300
+            },
+            "target": {
+              "x": -30,
+              "y": -2300
+            },
+            "vertices": [
+              {
+                "x": -120,
+                "y": -2330
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "GET /orders/<id>\n[A03] [T04]",
+              "description": "A03 - Order records and customer PII\nT04 - IDOR\n",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "dee4cde0-c1e8-4390-9377-0a1d02133cee",
+                  "title": "IDOR",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "Provide a description for this threat",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 13,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "GET /orders/<id>\n[A03] [T04]"
+            ],
+            "id": "40be3f1f-6645-4191-a63d-783d116dc217",
+            "source": {
+              "x": -530,
+              "y": -2200
+            },
+            "target": {
+              "cell": "424f1eba-3e23-48b2-a10d-22c1386c211b",
+              "port": "99d5eaa4-f2e0-4408-9df8-9fe55613fb9b"
+            },
+            "vertices": [
+              {
+                "x": -460,
+                "y": -2230
+              },
+              {
+                "x": -410,
+                "y": -2210
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "CLI command +\nfilename\n[A05] [T03]",
+              "description": "A05 - Invoice PDFs and host OS\nT03 - OS command injection",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "ea99b387-9d84-424f-b1c3-4de2838b6081",
+                  "title": "OS command injection",
+                  "status": "Open",
+                  "severity": "High",
+                  "type": "Tampering",
+                  "description": "Provide a description for this threat",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 16,
+                  "score": ""
+                }
+              ],
+              "trustBoundaryIds": [
+                "003afaa7-519c-4853-94a0-a8f5fed15b2c"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "CLI command +\nfilename\n[A05] [T03]"
+            ],
+            "id": "2e5bfae7-ac78-48b5-9cea-63f2894a68b1",
+            "source": {
+              "x": -210,
+              "y": -2050
+            },
+            "target": {
+              "cell": "e3fdcbb7-4186-4798-9233-945c633342dc",
+              "port": "472b89a9-675f-4f34-9459-cc5ebf91b9ce"
+            },
+            "vertices": [
+              {
+                "x": -120,
+                "y": -2090
+              }
+            ],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
+          },
+          {
             "position": {
               "x": -340,
               "y": -2228
@@ -1426,7 +1416,7 @@
             },
             "attrs": {
               "text": {
-                "text": "Catalog &\nreviews"
+                "text": "Order\nmanagement"
               },
               "body": {
                 "stroke": "#333333",
@@ -1521,7 +1511,7 @@
             "id": "424f1eba-3e23-48b2-a10d-22c1386c211b",
             "data": {
               "type": "tm.Process",
-              "name": "Catalog &\nreviews",
+              "name": "Order\nmanagement",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1556,8 +1546,8 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "HTML + cookie\n[A01] [T02] [C02]",
-              "description": "A01 -Credentials and session token\nT02 - Stored XSS\nC02 - Output encoding, CSP and HttpOnly cookies",
+              "name": "HTML + cookie\n[A01] [T02]",
+              "description": "A01 -Credentials and session token\nT02 - Stored XSS",
               "outOfScope": false,
               "isTrustBoundary": false,
               "reasonOutOfScope": "",
@@ -1589,7 +1579,7 @@
               }
             },
             "labels": [
-              "HTML + cookie\n[A01] [T02] [C02]"
+              "HTML + cookie\n[A01] [T02]"
             ],
             "id": "19e774fb-a0f7-4ed1-9102-f17b9e11577a",
             "source": {
@@ -1613,8 +1603,8 @@
           },
           {
             "position": {
-              "x": -712.0000000000009,
-              "y": -2445
+              "x": -710,
+              "y": -2450
             },
             "size": {
               "width": 150,
@@ -1975,12 +1965,95 @@
               "storesInventory": false,
               "threats": []
             }
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 17,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Generated PDF\n[A05]",
+              "description": "A05 - Invoice PDFs and host OS",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "003afaa7-519c-4853-94a0-a8f5fed15b2c"
+              ]
+            },
+            "labels": [
+              "Generated PDF\n[A05]"
+            ],
+            "id": "ba815175-7131-486d-996a-fc05c1ed72e9",
+            "source": {
+              "cell": "e3fdcbb7-4186-4798-9233-945c633342dc",
+              "port": "472b89a9-675f-4f34-9459-cc5ebf91b9ce"
+            },
+            "target": {
+              "cell": "51e9c248-80fc-40c8-9497-b4eb5d1a6d2a",
+              "port": "048e74d1-83b6-46a1-be5d-e1def9bcdf6d"
+            },
+            "vertices": [
+              {
+                "x": -110,
+                "y": -2020
+              },
+              {
+                "x": -170,
+                "y": -2020
+              }
+            ],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 15
+    "threatTop": 16
   }
 }
