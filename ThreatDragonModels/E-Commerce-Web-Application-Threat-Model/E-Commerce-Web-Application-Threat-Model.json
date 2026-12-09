@@ -38,8 +38,8 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "e409cebc-ed5b-420e-9ce0-b4159e933d21",
             "zIndex": -1,
+            "id": "e409cebc-ed5b-420e-9ce0-b4159e933d21",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "TB1 · Internet",
@@ -68,6 +68,7 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
+            "zIndex": -1,
             "id": "003afaa7-519c-4853-94a0-a8f5fed15b2c",
             "data": {
               "type": "tm.BoundaryBox",
@@ -75,16 +76,12 @@
               "description": "",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
-              "crossingFlows": [
-                "2e5bfae7-ac78-48b5-9cea-63f2894a68b1",
-                "ba815175-7131-486d-996a-fc05c1ed72e9"
-              ],
+              "crossingFlows": [],
               "containedElements": [
                 "921f3cb6-0f68-427a-be7e-325bd73c3b40",
                 "e3fdcbb7-4186-4798-9233-945c633342dc"
               ]
-            },
-            "zIndex": -1
+            }
           },
           {
             "position": {
@@ -107,6 +104,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 0,
             "ports": {
               "groups": {
                 "top": {
@@ -190,7 +188,6 @@
               ]
             },
             "id": "12d7b9fc-da9d-4007-853b-8a816a485c19",
-            "zIndex": 0,
             "data": {
               "type": "tm.Process",
               "name": "Auth & \nAccount",
@@ -227,6 +224,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 1,
             "ports": {
               "groups": {
                 "top": {
@@ -323,8 +321,7 @@
               "isWebApplication": false,
               "privilegeLevel": "",
               "threats": []
-            },
-            "zIndex": 1
+            }
           },
           {
             "position": {
@@ -347,6 +344,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 3,
             "ports": {
               "groups": {
                 "top": {
@@ -443,8 +441,7 @@
               "isWebApplication": false,
               "privilegeLevel": "",
               "threats": []
-            },
-            "zIndex": 3
+            }
           },
           {
             "shape": "flow",
@@ -1332,9 +1329,7 @@
                   "score": ""
                 }
               ],
-              "trustBoundaryIds": [
-                "003afaa7-519c-4853-94a0-a8f5fed15b2c"
-              ],
+              "trustBoundaryIds": [],
               "threatFrequency": {
                 "tampering": 1,
                 "informationDisclosure": 0,
@@ -1350,8 +1345,8 @@
               "y": -2050
             },
             "target": {
-              "cell": "e3fdcbb7-4186-4798-9233-945c633342dc",
-              "port": "472b89a9-675f-4f34-9459-cc5ebf91b9ce"
+              "x": -50,
+              "y": -2050
             },
             "vertices": [
               {
@@ -1426,6 +1421,7 @@
             },
             "visible": true,
             "shape": "process",
+            "zIndex": 12,
             "ports": {
               "groups": {
                 "top": {
@@ -1522,8 +1518,7 @@
               "isWebApplication": false,
               "privilegeLevel": "",
               "threats": []
-            },
-            "zIndex": 12
+            }
           },
           {
             "shape": "flow",
@@ -1622,6 +1617,7 @@
             },
             "visible": true,
             "shape": "actor",
+            "zIndex": 14,
             "ports": {
               "groups": {
                 "top": {
@@ -1705,7 +1701,6 @@
               ]
             },
             "id": "312e9a49-63e9-4c2c-ba98-2978024dea6f",
-            "zIndex": 14,
             "data": {
               "type": "tm.Actor",
               "name": "Customer /\nattacker\nbrowser",
@@ -1742,6 +1737,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 15,
             "ports": {
               "groups": {
                 "top": {
@@ -1825,7 +1821,6 @@
               ]
             },
             "id": "921f3cb6-0f68-427a-be7e-325bd73c3b40",
-            "zIndex": 15,
             "data": {
               "type": "tm.Store",
               "name": "SQLite DB\nusers, orders,\nproducts, reviews",
@@ -1844,7 +1839,7 @@
           },
           {
             "position": {
-              "x": 4.999999999999943,
+              "x": 4.999999999999346,
               "y": -2085
             },
             "size": {
@@ -1866,6 +1861,7 @@
             },
             "visible": true,
             "shape": "store",
+            "zIndex": 16,
             "ports": {
               "groups": {
                 "top": {
@@ -1949,7 +1945,6 @@
               ]
             },
             "id": "e3fdcbb7-4186-4798-9233-945c633342dc",
-            "zIndex": 16,
             "data": {
               "type": "tm.Store",
               "name": "PDF storage\n+ OS shell",
@@ -1997,17 +1992,15 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": [
-                "003afaa7-519c-4853-94a0-a8f5fed15b2c"
-              ]
+              "trustBoundaryIds": []
             },
             "labels": [
               "Generated PDF\n[A05]"
             ],
             "id": "ba815175-7131-486d-996a-fc05c1ed72e9",
             "source": {
-              "cell": "e3fdcbb7-4186-4798-9233-945c633342dc",
-              "port": "472b89a9-675f-4f34-9459-cc5ebf91b9ce"
+              "x": -50,
+              "y": -2040
             },
             "target": {
               "cell": "51e9c248-80fc-40c8-9497-b4eb5d1a6d2a",
@@ -2025,6 +2018,31 @@
             ],
             "tools": {
               "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
                 "boundary",
                 "button-remove",
                 "vertices",
