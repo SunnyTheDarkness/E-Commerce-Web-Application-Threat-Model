@@ -1,0 +1,31 @@
+{
+  "version": "2.6.2",
+  "release_version": "",
+  "released_at": "",
+  "summary": {
+    "title": "E-Commerce-Web-Application-Threat-Model",
+    "owner": "Phan Phúc Chánh (s4134508)",
+    "description": "Python (Flask) e-commerce security prototype demonstrating Union-Based SQLi, Stored XSS, OS Command Injection, IDOR, and CSRF alongside STRIDE threat modeling and Defense-in-Depth mitigations.",
+    "id": 0
+  },
+  "detail": {
+    "configuration": {
+      "renderMarkdown": true
+    },
+    "contributors": [],
+    "diagrams": [
+      {
+        "id": 0,
+        "title": "E-Commerce Core Architecture (STRIDE)",
+        "diagramType": "STRIDE",
+        "placeholder": "New STRIDE diagram description",
+        "thumbnail": "./public/content/images/thumbnail.stride.jpg",
+        "version": "2.6.2",
+        "cells": []
+      }
+    ],
+    "diagramTop": 1,
+    "reviewer": "",
+    "threatTop": 0
+  }
+}
