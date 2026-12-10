@@ -1606,7 +1606,22 @@
                 "x": -140,
                 "y": 40
               }
-            ]
+            ],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead",
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
           },
           {
             "shape": "flow",
@@ -1657,82 +1672,6 @@
               {
                 "x": -60,
                 "y": -40
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "Unauthenticated\nPOST /account /update\n(No CSRF Token)",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "bd08d505-63d9-4aa1-ab87-6b114d39de13",
-                  "title": "OS Command Injection in PDF Invoice Generator",
-                  "status": "Open",
-                  "severity": "Critical",
-                  "type": "Tampering",
-                  "description": "Provide a description foThe file query parameter (GET /invoice/download?file=) is passed without validation into a backend shell invocation (subprocess.run(..., shell=True)). An attacker can append shell command separators (;, &&, |) to execute arbitrary operating system commands on the server host with the privileges of the Flask application process.r this threat",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 18,
-                  "score": "9.8"
-                }
-              ],
-              "trustBoundaryIds": [],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "Unauthenticated\nPOST /account /update\n(No CSRF Token)"
-            ],
-            "id": "b546a814-ac44-438a-828d-9ae295bceff7",
-            "source": {
-              "cell": "fe6c75e6-6327-4cd4-87ff-2cd9d0333e7c",
-              "port": "a30b5629-1ad4-4bac-b098-058293cbdd17"
-            },
-            "target": {
-              "cell": "65db5275-eb53-4bb1-9ff1-e30d35659daa",
-              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
-            },
-            "vertices": [
-              {
-                "x": 371,
-                "y": 60
-              },
-              {
-                "x": 340,
-                "y": 120
               }
             ]
           },
@@ -1853,17 +1792,490 @@
                 "x": -250,
                 "y": 130
               }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "/./products/{id}/reviews",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "/./products/{id}/reviews"
             ],
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
+            "id": "69587353-a662-4af0-8877-b40bc95c3464",
+            "source": {
+              "cell": "65db5275-eb53-4bb1-9ff1-e30d35659daa",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Raw SQL:\nSELECT * FROM users\nWHERE username = \"...\"",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "33289a3d-e0cd-4604-be24-4133685a8ecc",
+                  "title": "Union-Based SQL Injection (Search & Authentication)",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Unsanitized user input from the product search query (GET /search?q=) and login form (POST /login) is concatenated directly into raw SQL statements executed against DS1 (SQLite Relational Database). An unauthenticated attacker can inject UNION SELECT payloads to extract sensitive customer credentials and session tokens across tables or bypass login authentication.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 20,
+                  "score": "9.8"
+                },
+                {
+                  "id": "861607ab-902c-484b-b940-054bdaeb181e",
+                  "title": "Stored Cross-Site Scripting (XSS) via Product Reviews",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Malicious JavaScript submitted through customer product reviews (POST /reviews) is persisted unescaped in DS1 (SQLite Relational Database) and rendered raw inside product pages (GET /products/{id}/reviews). When another shopper loads the page, the payload executes in their browser context and exfiltrates non-HttpOnly session cookies ([A07]) to hijack their authenticated account.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 21,
+                  "score": "6.1"
+                }
               ],
-              "name": null
-            }
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Raw SQL:\nSELECT * FROM users\nWHERE username = \"...\""
+            ],
+            "id": "18577a21-89b7-4281-afa4-1b6c12993c68",
+            "source": {
+              "cell": "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "bdea7cf4-e0c6-4314-b628-b860ff625c48",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "vertices": [
+              {
+                "x": 60,
+                "y": 360
+              },
+              {
+                "x": 40,
+                "y": 330
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "POST /reviews\n(JS payloads)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "0a6eaa30-c112-4999-8500-40471ea58fdc",
+                  "title": "Stored Cross-Site Scripting (XSS) via Product Reviews",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Malicious JavaScript submitted through customer product reviews (POST /reviews) is persisted unescaped in DS1 (SQLite Relational Database) and rendered raw inside product pages (GET /products/{id}/reviews). When another shopper loads the page, the payload executes in their browser context and exfiltrates non-HttpOnly session cookies ([A07]) to hijack their authenticated account.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 22,
+                  "score": "6.1"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "POST /reviews\n(JS payloads)"
+            ],
+            "id": "2cbcd5f7-b834-4962-b047-948cb1222d89",
+            "source": {
+              "cell": "fdcbe698-dfbb-4709-acdf-878f5a639975",
+              "port": "a30b5629-1ad4-4bac-b098-058293cbdd17"
+            },
+            "target": {
+              "cell": "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": [
+              {
+                "x": -90,
+                "y": 40
+              },
+              {
+                "x": 110,
+                "y": 140
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Unauthenticated\nPOST /account /update\n(No CSRF Token)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "bd08d505-63d9-4aa1-ab87-6b114d39de13",
+                  "title": "Cross-Site Request Forgery (CSRF) on Account Update",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "The state-changing profile update endpoint (POST /account/update) authenticates requests solely via browser session cookies without validating an anti-CSRF token or SameSite cookie policy. If an authenticated user visits an attacker-controlled website, an auto-submitting cross-origin form can silently overwrite the victim's email and shipping address.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 18,
+                  "score": "6.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 2,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Unauthenticated\nPOST /account /update\n(No CSRF Token)"
+            ],
+            "id": "b546a814-ac44-438a-828d-9ae295bceff7",
+            "source": {
+              "cell": "fe6c75e6-6327-4cd4-87ff-2cd9d0333e7c",
+              "port": "a30b5629-1ad4-4bac-b098-058293cbdd17"
+            },
+            "target": {
+              "cell": "65db5275-eb53-4bb1-9ff1-e30d35659daa",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": [
+              {
+                "x": 371,
+                "y": 60
+              },
+              {
+                "x": 340,
+                "y": 120
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "/orders/{order_id}",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "/orders/{order_id}"
+            ],
+            "id": "d2ec4f51-490c-43d3-b0e2-a573487d2ca0",
+            "source": {
+              "cell": "33563eb8-a93f-49af-b571-c4c605fc15e0",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "350aac11-baf3-46d5-b0de-096099e2546b",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "GET /orders/{order_id}",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "9f36455c-8f63-4e7c-a8e0-b4be89267f85",
+                  "title": "Insecure Direct Object Reference (IDOR) on Order History",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "The order history endpoint (GET /orders/{order_id}) queries DS1 using a predictable, sequential order_id without checking whether the currently authenticated user_id owns that order. Any logged-in customer can increment or decrement order_id values in the URL to view other customers' PII, shipping addresses, and order details.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 23,
+                  "score": "6.5"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "GET /orders/{order_id}"
+            ],
+            "id": "3329353d-e763-43bd-81ba-b8ead2e72bca",
+            "source": {
+              "cell": "350aac11-baf3-46d5-b0de-096099e2546b",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "fdcbe698-dfbb-4709-acdf-878f5a639975",
+              "port": "bd30d16b-1421-4e66-81dc-98f1c5d1f486"
+            },
+            "vertices": [
+              {
+                "x": -420,
+                "y": 470
+              },
+              {
+                "x": -420,
+                "y": 250
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Render HTML Repsonse\nwith Malicious Script",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "32da6acf-d2e6-4469-8547-fc681e4fad16",
+                  "title": "Stored Cross-Site Scripting (XSS) via Product Reviews",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "",
+                  "description": "Malicious JavaScript submitted through customer product reviews (POST /reviews) is persisted unescaped in DS1 (SQLite Relational Database) and rendered raw inside product pages (GET /products/{id}/reviews). When another shopper loads the page, the payload executes in their browser context and exfiltrates non-HttpOnly session cookies ([A07]) to hijack their authenticated account.",
+                  "mitigation": "",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 24,
+                  "score": "6.1"
+                }
+              ],
+              "trustBoundaryIds": [],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Render HTML Repsonse\nwith Malicious Script"
+            ],
+            "id": "f54b93bd-305c-4dae-a5d3-4f276e03dc25",
+            "source": {
+              "cell": "bdea7cf4-e0c6-4314-b628-b860ff625c48",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": [
+              {
+                "x": -25,
+                "y": 470
+              }
+            ]
           },
           {
             "position": {
@@ -3005,7 +3417,7 @@
           },
           {
             "position": {
-              "x": 232,
+              "x": 214.99999999999983,
               "y": 150
             },
             "size": {
@@ -3242,12 +3654,379 @@
               "threats": []
             },
             "zIndex": 23
+          },
+          {
+            "position": {
+              "x": 146,
+              "y": 360
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Customer Reviews\nEngine"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+                },
+                {
+                  "group": "right",
+                  "id": "1db974ec-176a-4d45-971a-d92c94f2003d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+                },
+                {
+                  "group": "left",
+                  "id": "9f95b30b-666a-42f8-ace0-b940210db369"
+                }
+              ]
+            },
+            "id": "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+            "data": {
+              "type": "tm.Process",
+              "name": "Customer Reviews\nEngine",
+              "description": "Endpoint: /reviews /products/{id}/reviews\n",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            },
+            "zIndex": 24,
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": -330,
+              "y": 600
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "Order History \n& Fulfilment"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+                },
+                {
+                  "group": "right",
+                  "id": "1db974ec-176a-4d45-971a-d92c94f2003d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+                },
+                {
+                  "group": "left",
+                  "id": "9f95b30b-666a-42f8-ace0-b940210db369"
+                }
+              ]
+            },
+            "id": "350aac11-baf3-46d5-b0de-096099e2546b",
+            "data": {
+              "type": "tm.Process",
+              "name": "Order History \n& Fulfilment",
+              "description": "Endpoint: /orders/{order_id}\n",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            },
+            "zIndex": 25
+          },
+          {
+            "position": {
+              "x": 40,
+              "y": 600
+            },
+            "size": {
+              "width": 130,
+              "height": 130
+            },
+            "attrs": {
+              "text": {
+                "text": "PDF Invoice \nRendering Engine"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "process",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+                },
+                {
+                  "group": "right",
+                  "id": "1db974ec-176a-4d45-971a-d92c94f2003d"
+                },
+                {
+                  "group": "bottom",
+                  "id": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+                },
+                {
+                  "group": "left",
+                  "id": "9f95b30b-666a-42f8-ace0-b940210db369"
+                }
+              ]
+            },
+            "id": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+            "data": {
+              "type": "tm.Process",
+              "name": "PDF Invoice \nRendering Engine",
+              "description": "Endpoint: /invoice/download?file=",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "handlesCardPayment": false,
+              "handlesGoodsOrServices": false,
+              "isWebApplication": false,
+              "privilegeLevel": "",
+              "threats": []
+            },
+            "zIndex": 26
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 19
+    "threatTop": 24
   }
 }
