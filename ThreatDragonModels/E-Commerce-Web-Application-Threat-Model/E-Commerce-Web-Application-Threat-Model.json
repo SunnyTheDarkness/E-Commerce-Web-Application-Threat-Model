@@ -85,8 +85,108 @@
           },
           {
             "position": {
-              "x": -290.00000000000017,
-              "y": -430
+              "x": -540,
+              "y": 80
+            },
+            "size": {
+              "width": 1070,
+              "height": 710
+            },
+            "attrs": {
+              "label": {
+                "text": "                                                                                                                                    E-Commerce Application Environment (Flask Platform Tier)"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+            "zIndex": -1,
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "                                                                                                                                    E-Commerce Application Environment (Flask Platform Tier)",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "56c4596f-bddb-4fa3-b14a-89f65420fd05",
+                "0dbac0a9-a3b8-4c4a-b570-e8644b3a8a05",
+                "a6606257-99a7-4c74-a616-b174e49a724e",
+                "2cbcd5f7-b834-4962-b047-948cb1222d89",
+                "b546a814-ac44-438a-828d-9ae295bceff7",
+                "3329353d-e763-43bd-81ba-b8ead2e72bca",
+                "4ce7a718-28a5-43ca-90be-305e1096fddb",
+                "63ecd7ec-8b02-49dd-9a36-c97c12a6fab7",
+                "703575e7-6f6a-4a1f-a98d-2f87c75c1b7e",
+                "7a956f37-995c-4c50-b7f2-3739d23b96ab",
+                "99d2ae01-6bbd-428d-a3a3-ac7ae614c32d",
+                "1861b3be-4244-4f51-88ef-7f8692174151",
+                "4b1e2b72-145a-43bc-a99a-e7564ad79efa",
+                "2ae5051f-ba18-45cf-9860-8c19de899f44",
+                "637d6afc-8e66-4380-a649-6184fff5d076"
+              ],
+              "containedElements": [
+                "bdea7cf4-e0c6-4314-b628-b860ff625c48",
+                "65db5275-eb53-4bb1-9ff1-e30d35659daa",
+                "33563eb8-a93f-49af-b571-c4c605fc15e0",
+                "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+                "350aac11-baf3-46d5-b0de-096099e2546b",
+                "947b1842-f845-4aad-aa8f-88bf563ecdf6"
+              ]
+            }
+          },
+          {
+            "position": {
+              "x": -475.0000000000006,
+              "y": 825.0000000000005
+            },
+            "size": {
+              "width": 1030,
+              "height": 250
+            },
+            "attrs": {
+              "label": {
+                "text": "                                                                                                                                                                Backend Storage & OS Infrastructure"
+              }
+            },
+            "visible": true,
+            "shape": "trust-boundary-box",
+            "id": "5273a5bc-82cd-48ea-946f-8d51d1e1aa47",
+            "data": {
+              "type": "tm.BoundaryBox",
+              "name": "                                                                                                                                                                Backend Storage & OS Infrastructure",
+              "description": "",
+              "isTrustBoundary": true,
+              "hasOpenThreats": false,
+              "crossingFlows": [
+                "4ce7a718-28a5-43ca-90be-305e1096fddb",
+                "63ecd7ec-8b02-49dd-9a36-c97c12a6fab7",
+                "703575e7-6f6a-4a1f-a98d-2f87c75c1b7e",
+                "7a956f37-995c-4c50-b7f2-3739d23b96ab",
+                "99d2ae01-6bbd-428d-a3a3-ac7ae614c32d",
+                "1861b3be-4244-4f51-88ef-7f8692174151",
+                "4b1e2b72-145a-43bc-a99a-e7564ad79efa",
+                "2ae5051f-ba18-45cf-9860-8c19de899f44",
+                "637d6afc-8e66-4380-a649-6184fff5d076"
+              ],
+              "containedElements": [
+                "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+                "cbb3daea-7c28-403f-8207-6665958bb9e8",
+                "5620c3f5-6249-4ca2-89c6-7cf533b90996"
+              ]
+            },
+            "zIndex": -1,
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove"
+              ],
+              "name": null
+            }
+          },
+          {
+            "position": {
+              "x": -305,
+              "y": -190
             },
             "size": {
               "width": 820,
@@ -99,17 +199,30 @@
             },
             "visible": true,
             "shape": "trust-boundary-box",
-            "id": "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
-            "zIndex": -1,
+            "id": "08ea568f-83e3-46f4-9973-70ea01dc4c00",
             "data": {
               "type": "tm.BoundaryBox",
               "name": "                                                                                                                                 Internet & Client Environment",
               "description": "",
               "isTrustBoundary": true,
               "hasOpenThreats": false,
-              "crossingFlows": [],
-              "containedElements": []
-            }
+              "crossingFlows": [
+                "31dd2019-8f41-492a-a13d-042035c538f7",
+                "dab3ab81-2c14-4d33-ae41-99c065097b9d",
+                "56c4596f-bddb-4fa3-b14a-89f65420fd05",
+                "0dbac0a9-a3b8-4c4a-b570-e8644b3a8a05",
+                "a6606257-99a7-4c74-a616-b174e49a724e",
+                "2cbcd5f7-b834-4962-b047-948cb1222d89",
+                "b546a814-ac44-438a-828d-9ae295bceff7",
+                "3329353d-e763-43bd-81ba-b8ead2e72bca"
+              ],
+              "containedElements": [
+                "fdcbe698-dfbb-4709-acdf-878f5a639975",
+                "ed3536be-2fbf-445d-b821-052d1a2b5ce0",
+                "fe6c75e6-6327-4cd4-87ff-2cd9d0333e7c"
+              ]
+            },
+            "zIndex": -1
           },
           {
             "position": {
@@ -1459,7 +1572,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ]
             },
             "labels": [
               "HTTPS Request\n(GET/POST)"
@@ -1515,7 +1630,9 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ]
             },
             "labels": [
               "HTTP Responses\n& Set-Cookie"
@@ -1582,7 +1699,10 @@
                   "score": "9.8"
                 }
               ],
-              "trustBoundaryIds": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ],
               "threatFrequency": {
                 "tampering": 0,
                 "informationDisclosure": 1,
@@ -1606,22 +1726,7 @@
                 "x": -140,
                 "y": 40
               }
-            ],
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead",
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
-              ],
-              "name": null
-            }
+            ]
           },
           {
             "shape": "flow",
@@ -1654,7 +1759,10 @@
               "isPublicNetwork": false,
               "protocol": "",
               "threats": [],
-              "trustBoundaryIds": []
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ]
             },
             "labels": [
               "Session Cookie\n& Auth Response"
@@ -1768,7 +1876,10 @@
                   "score": "9.8"
                 }
               ],
-              "trustBoundaryIds": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ],
               "threatFrequency": {
                 "tampering": 0,
                 "informationDisclosure": 1,
@@ -1976,7 +2087,10 @@
                   "score": "6.1"
                 }
               ],
-              "trustBoundaryIds": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ],
               "threatFrequency": {
                 "tampering": 1,
                 "informationDisclosure": 0,
@@ -2052,7 +2166,10 @@
                   "score": "6.5"
                 }
               ],
-              "trustBoundaryIds": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ],
               "threatFrequency": {
                 "tampering": 2,
                 "informationDisclosure": 0,
@@ -2175,7 +2292,10 @@
                   "score": "6.5"
                 }
               ],
-              "trustBoundaryIds": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "08ea568f-83e3-46f4-9973-70ea01dc4c00"
+              ],
               "threatFrequency": {
                 "tampering": 0,
                 "informationDisclosure": 1,
@@ -2274,6 +2394,623 @@
               {
                 "x": -25,
                 "y": 470
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "GET /invoice/download?file=payload",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "GET /invoice/download?file=payload"
+            ],
+            "id": "52bb277e-9bb4-41cf-9dbf-9744e59189ba",
+            "source": {
+              "cell": "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": [
+              {
+                "x": 150,
+                "y": 520
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Unsanitized\nINSERT INTO\nreviews",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "e69c22f1-c479-4248-af44-d7d2702c0b65",
+                  "title": "Stored Cross-Site Scripting (XSS) via Product Reviews",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Tampering",
+                  "description": "Malicious JavaScript submitted through customer product reviews (POST /reviews) is persisted unescaped in DS1 (SQLite Relational Database) and rendered raw inside product pages (GET /products/{id}/reviews). When another shopper loads the page, the payload executes in their browser context and exfiltrates non-HttpOnly session cookies ([A07]) to hijack their authenticated account.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 25,
+                  "score": "6.1"
+                }
+              ],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Unsanitized\nINSERT INTO\nreviews"
+            ],
+            "id": "4ce7a718-28a5-43ca-90be-305e1096fddb",
+            "source": {
+              "cell": "65db5275-eb53-4bb1-9ff1-e30d35659daa",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": [
+              {
+                "x": 10,
+                "y": 580
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Unauthorized Order Data",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ]
+            },
+            "labels": [
+              "Unauthorized Order Data"
+            ],
+            "id": "63ecd7ec-8b02-49dd-9a36-c97c12a6fab7",
+            "source": {
+              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "75abe026-6a33-4765-a660-3fd7a9da2f24"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Stored XSS\nPayload",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ]
+            },
+            "labels": [
+              "Stored XSS\nPayload"
+            ],
+            "id": "703575e7-6f6a-4a1f-a98d-2f87c75c1b7e",
+            "source": {
+              "cell": "8be09eff-8c95-4e4b-a794-cbc42ecf6fa9",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": [
+              {
+                "x": -100,
+                "y": 610
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "SELECT * FROM orders\nWHERE id={order_id}",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ]
+            },
+            "labels": [
+              "SELECT * FROM orders\nWHERE id={order_id}"
+            ],
+            "id": "7a956f37-995c-4c50-b7f2-3739d23b96ab",
+            "source": {
+              "cell": "350aac11-baf3-46d5-b0de-096099e2546b",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": [
+              {
+                "x": -350,
+                "y": 770
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Exposed\nUnauthorized\nOrder Details",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "ba103db1-dc79-4d39-9c5c-05b691b0cea5",
+                  "title": "Insecure Direct Object Reference (IDOR) on Order History",
+                  "status": "Open",
+                  "severity": "Medium",
+                  "type": "Information disclosure",
+                  "description": "The order history endpoint (GET /orders/{order_id}) queries DS1 using a predictable, sequential order_id without checking whether the currently authenticated user_id owns that order. Any logged-in customer can increment or decrement order_id values in the URL to view other customers' PII, shipping addresses, and order details.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 26,
+                  "score": "6.5"
+                }
+              ],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Exposed\nUnauthorized\nOrder Details"
+            ],
+            "id": "99d2ae01-6bbd-428d-a3a3-ac7ae614c32d",
+            "source": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "bd30d16b-1421-4e66-81dc-98f1c5d1f486"
+            },
+            "target": {
+              "cell": "350aac11-baf3-46d5-b0de-096099e2546b",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "vertices": [
+              {
+                "x": -480,
+                "y": 740
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Raw SQL:\nLIKE \"%(a)%\"\nConcat Query",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7aad96eb-7b13-447d-b9fc-e02ed2d69643",
+                  "title": "Union-Based SQL Injection (Search & Authentication)",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Information disclosure",
+                  "description": "Unsanitized user input from the product search query (GET /search?q=) and login form (POST /login) is concatenated directly into raw SQL statements executed against DS1 (SQLite Relational Database). An unauthenticated attacker can inject UNION SELECT payloads to extract sensitive customer credentials and session tokens across tables or bypass login authentication.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 27,
+                  "score": "9.8"
+                }
+              ],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ],
+              "threatFrequency": {
+                "tampering": 0,
+                "informationDisclosure": 1,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "Raw SQL:\nLIKE \"%(a)%\"\nConcat Query"
+            ],
+            "id": "1861b3be-4244-4f51-88ef-7f8692174151",
+            "source": {
+              "cell": "33563eb8-a93f-49af-b571-c4c605fc15e0",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "75abe026-6a33-4765-a660-3fd7a9da2f24"
+            },
+            "vertices": [
+              {
+                "x": -150,
+                "y": 690
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "User Credentials\nRecord",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ]
+            },
+            "labels": [
+              "User Credentials\nRecord"
+            ],
+            "id": "4b1e2b72-145a-43bc-a99a-e7564ad79efa",
+            "source": {
+              "cell": "bdea7cf4-e0c6-4314-b628-b860ff625c48",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": [
+              {
+                "x": -490,
+                "y": 490
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "Generated PDF File\nRead",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ]
+            },
+            "labels": [
+              "Generated PDF File\nRead"
+            ],
+            "id": "2ae5051f-ba18-45cf-9860-8c19de899f44",
+            "source": {
+              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "cbb3daea-7c28-403f-8207-6665958bb9e8",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": []
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "subprocess.run('sh gen.sh \n*file, shell=True)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7179c650-c9b2-4e0e-99e2-5e85d77af459",
+                  "title": "OS Command Injection in PDF Invoice Generator",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "The file query parameter (GET /invoice/download?file=) is passed without validation into a backend shell invocation (subprocess.run(..., shell=True)). An attacker can append shell command separators (;, &&, |) to execute arbitrary operating system commands on the server host with the privileges of the Flask application process.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": "9.8"
+                }
+              ],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "subprocess.run('sh gen.sh \n*file, shell=True)"
+            ],
+            "id": "637d6afc-8e66-4380-a649-6184fff5d076",
+            "source": {
+              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "5620c3f5-6249-4ca2-89c6-7cf533b90996",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": [
+              {
+                "x": 50,
+                "y": 890
               }
             ]
           },
@@ -3538,7 +4275,7 @@
           {
             "position": {
               "x": -270,
-              "y": 360
+              "y": 370
             },
             "size": {
               "width": 130,
@@ -3773,14 +4510,7 @@
               "privilegeLevel": "",
               "threats": []
             },
-            "zIndex": 24,
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove"
-              ],
-              "name": null
-            }
+            "zIndex": 24
           },
           {
             "position": {
@@ -4021,12 +4751,363 @@
               "threats": []
             },
             "zIndex": 26
+          },
+          {
+            "position": {
+              "x": -452,
+              "y": 863
+            },
+            "size": {
+              "width": 280,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "SQLite Relational Database"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+                },
+                {
+                  "group": "right",
+                  "id": "75abe026-6a33-4765-a660-3fd7a9da2f24"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a30b5629-1ad4-4bac-b098-058293cbdd17"
+                },
+                {
+                  "group": "left",
+                  "id": "bd30d16b-1421-4e66-81dc-98f1c5d1f486"
+                }
+              ]
+            },
+            "id": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
+            "zIndex": 27,
+            "data": {
+              "type": "tm.Actor",
+              "name": "SQLite Relational Database",
+              "description": "Tables: users, sessions, products, reviews, orders, order_item",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            }
+          },
+          {
+            "position": {
+              "x": 249.99999999999977,
+              "y": 863
+            },
+            "size": {
+              "width": 280,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "Local PDF Storage Directory"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+                },
+                {
+                  "group": "right",
+                  "id": "75abe026-6a33-4765-a660-3fd7a9da2f24"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a30b5629-1ad4-4bac-b098-058293cbdd17"
+                },
+                {
+                  "group": "left",
+                  "id": "bd30d16b-1421-4e66-81dc-98f1c5d1f486"
+                }
+              ]
+            },
+            "id": "cbb3daea-7c28-403f-8207-6665958bb9e8",
+            "data": {
+              "type": "tm.Actor",
+              "name": "Local PDF Storage Directory",
+              "description": "/app/data/invoices/",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            },
+            "zIndex": 28
+          },
+          {
+            "position": {
+              "x": -110,
+              "y": 965
+            },
+            "size": {
+              "width": 280,
+              "height": 80
+            },
+            "attrs": {
+              "text": {
+                "text": "OS Shell/ Subprocess Execution Context"
+              },
+              "body": {
+                "stroke": "#333333",
+                "strokeWidth": 1.5,
+                "strokeDasharray": null
+              }
+            },
+            "visible": true,
+            "shape": "actor",
+            "ports": {
+              "groups": {
+                "top": {
+                  "position": "top",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "right": {
+                  "position": "right",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "bottom": {
+                  "position": "bottom",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                },
+                "left": {
+                  "position": "left",
+                  "attrs": {
+                    "circle": {
+                      "r": 4,
+                      "magnet": true,
+                      "stroke": "#5F95FF",
+                      "strokeWidth": 1,
+                      "fill": "#fff",
+                      "style": {
+                        "visibility": "hidden"
+                      }
+                    }
+                  }
+                }
+              },
+              "items": [
+                {
+                  "group": "top",
+                  "id": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+                },
+                {
+                  "group": "right",
+                  "id": "75abe026-6a33-4765-a660-3fd7a9da2f24"
+                },
+                {
+                  "group": "bottom",
+                  "id": "a30b5629-1ad4-4bac-b098-058293cbdd17"
+                },
+                {
+                  "group": "left",
+                  "id": "bd30d16b-1421-4e66-81dc-98f1c5d1f486"
+                }
+              ]
+            },
+            "id": "5620c3f5-6249-4ca2-89c6-7cf533b90996",
+            "data": {
+              "type": "tm.Actor",
+              "name": "OS Shell/ Subprocess Execution Context",
+              "description": "/bin /shell execution\n",
+              "isTrustBoundary": false,
+              "outOfScope": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "providesAuthentication": false,
+              "threats": []
+            },
+            "zIndex": 29
           }
         ]
       }
     ],
     "diagramTop": 1,
     "reviewer": "",
-    "threatTop": 24
+    "threatTop": 28
   }
 }
