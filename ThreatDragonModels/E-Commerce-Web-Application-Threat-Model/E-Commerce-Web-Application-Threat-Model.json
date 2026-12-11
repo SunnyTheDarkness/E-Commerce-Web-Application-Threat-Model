@@ -1421,11 +1421,11 @@
               },
               {
                 "x": -380,
-                "y": 230
+                "y": 290
               },
               {
                 "x": -360,
-                "y": 290
+                "y": 340
               }
             ]
           },
@@ -1678,17 +1678,7 @@
                 "x": 130,
                 "y": 550
               }
-            ],
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
-              ],
-              "name": null
-            }
+            ]
           },
           {
             "position": {
