@@ -24,11 +24,11 @@
         "cells": [
           {
             "position": {
-              "x": -540.0000000000002,
-              "y": 90
+              "x": -555,
+              "y": 70
             },
             "size": {
-              "width": 1070,
+              "width": 1040,
               "height": 710
             },
             "attrs": {
@@ -406,58 +406,6 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "/search?q=",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "/search?q="
-            ],
-            "id": "1ae2f49c-40d4-4869-8ff3-9c2c35c1ed5a",
-            "source": {
-              "cell": "bdea7cf4-e0c6-4314-b628-b860ff625c48",
-              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
-            },
-            "target": {
-              "cell": "33563eb8-a93f-49af-b571-c4c605fc15e0",
-              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
-            },
-            "vertices": [
-              {
-                "x": -120,
-                "y": 350
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
                 "stroke": "red",
                 "strokeWidth": 2.5,
                 "targetMarker": {
@@ -738,53 +686,6 @@
             "shape": "flow",
             "attrs": {
               "line": {
-                "stroke": "#333333",
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
-              "name": "/orders/{order_id}",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": false,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [],
-              "trustBoundaryIds": []
-            },
-            "labels": [
-              "/orders/{order_id}"
-            ],
-            "id": "d2ec4f51-490c-43d3-b0e2-a573487d2ca0",
-            "source": {
-              "cell": "33563eb8-a93f-49af-b571-c4c605fc15e0",
-              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
-            },
-            "target": {
-              "cell": "350aac11-baf3-46d5-b0de-096099e2546b",
-              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
-            },
-            "vertices": []
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
                 "stroke": "red",
                 "strokeWidth": 2.5,
                 "targetMarker": {
@@ -904,17 +805,7 @@
               "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
               "port": "75abe026-6a33-4765-a660-3fd7a9da2f24"
             },
-            "vertices": [],
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
-              ],
-              "name": null
-            }
+            "vertices": []
           },
           {
             "shape": "flow",
@@ -1692,17 +1583,123 @@
                 "x": 50,
                 "y": 890
               }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "/search?q=",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "/search?q="
             ],
-            "tools": {
-              "items": [
-                "boundary",
-                "button-remove",
-                "vertices",
-                "source-arrowhead",
-                "target-arrowhead"
-              ],
-              "name": null
-            }
+            "id": "1ae2f49c-40d4-4869-8ff3-9c2c35c1ed5a",
+            "source": {
+              "cell": "bdea7cf4-e0c6-4314-b628-b860ff625c48",
+              "port": "1db974ec-176a-4d45-971a-d92c94f2003d"
+            },
+            "target": {
+              "cell": "33563eb8-a93f-49af-b571-c4c605fc15e0",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": [
+              {
+                "x": 20,
+                "y": 330
+              },
+              {
+                "x": -40,
+                "y": 350
+              },
+              {
+                "x": -130,
+                "y": 350
+              }
+            ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "#333333",
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "/orders/{order_id}",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": false,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [],
+              "trustBoundaryIds": []
+            },
+            "labels": [
+              "/orders/{order_id}"
+            ],
+            "id": "d2ec4f51-490c-43d3-b0e2-a573487d2ca0",
+            "source": {
+              "cell": "33563eb8-a93f-49af-b571-c4c605fc15e0",
+              "port": "9f95b30b-666a-42f8-ace0-b940210db369"
+            },
+            "target": {
+              "cell": "350aac11-baf3-46d5-b0de-096099e2546b",
+              "port": "70f0b53a-6c82-4139-9891-a045134b9f8a"
+            },
+            "vertices": [
+              {
+                "x": -365,
+                "y": 470
+              },
+              {
+                "x": -365,
+                "y": 550
+              }
+            ]
           },
           {
             "position": {
