@@ -60,10 +60,10 @@
                 "1861b3be-4244-4f51-88ef-7f8692174151",
                 "4b1e2b72-145a-43bc-a99a-e7564ad79efa",
                 "2ae5051f-ba18-45cf-9860-8c19de899f44",
-                "637d6afc-8e66-4380-a649-6184fff5d076",
                 "3329353d-e763-43bd-81ba-b8ead2e72bca",
                 "f54b93bd-305c-4dae-a5d3-4f276e03dc25",
-                "18577a21-89b7-4281-afa4-1b6c12993c68"
+                "18577a21-89b7-4281-afa4-1b6c12993c68",
+                "637d6afc-8e66-4380-a649-6184fff5d076"
               ],
               "containedElements": [
                 "bdea7cf4-e0c6-4314-b628-b860ff625c48",
@@ -108,8 +108,8 @@
                 "1861b3be-4244-4f51-88ef-7f8692174151",
                 "4b1e2b72-145a-43bc-a99a-e7564ad79efa",
                 "2ae5051f-ba18-45cf-9860-8c19de899f44",
-                "637d6afc-8e66-4380-a649-6184fff5d076",
-                "18577a21-89b7-4281-afa4-1b6c12993c68"
+                "18577a21-89b7-4281-afa4-1b6c12993c68",
+                "637d6afc-8e66-4380-a649-6184fff5d076"
               ],
               "containedElements": [
                 "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
@@ -1302,81 +1302,6 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "subprocess.run('sh gen.sh \n*file, shell=True)",
-              "description": "",
-              "outOfScope": false,
-              "isTrustBoundary": false,
-              "reasonOutOfScope": "",
-              "hasOpenThreats": true,
-              "isBidirectional": false,
-              "isEncrypted": false,
-              "isPublicNetwork": false,
-              "protocol": "",
-              "threats": [
-                {
-                  "id": "7179c650-c9b2-4e0e-99e2-5e85d77af459",
-                  "title": "OS Command Injection in PDF Invoice Generator",
-                  "status": "Open",
-                  "severity": "Critical",
-                  "type": "Tampering",
-                  "description": "The file query parameter (GET /invoice/download?file=) is passed without validation into a backend shell invocation (subprocess.run(..., shell=True)). An attacker can append shell command separators (;, &&, |) to execute arbitrary operating system commands on the server host with the privileges of the Flask application process.",
-                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
-                  "modelType": "STRIDE",
-                  "new": false,
-                  "number": 28,
-                  "score": "9.8"
-                }
-              ],
-              "trustBoundaryIds": [
-                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
-                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
-              ],
-              "threatFrequency": {
-                "tampering": 1,
-                "informationDisclosure": 0,
-                "denialOfService": 0
-              }
-            },
-            "labels": [
-              "subprocess.run('sh gen.sh \n*file, shell=True)"
-            ],
-            "id": "637d6afc-8e66-4380-a649-6184fff5d076",
-            "source": {
-              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
-              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
-            },
-            "target": {
-              "cell": "5620c3f5-6249-4ca2-89c6-7cf533b90996",
-              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
-            },
-            "vertices": [
-              {
-                "x": 50,
-                "y": 890
-              }
-            ]
-          },
-          {
-            "shape": "flow",
-            "attrs": {
-              "line": {
-                "stroke": "red",
-                "strokeWidth": 2.5,
-                "targetMarker": {
-                  "name": "block"
-                },
-                "sourceMarker": {
-                  "name": ""
-                },
-                "strokeDasharray": null
-              }
-            },
-            "width": 200,
-            "height": 100,
-            "zIndex": 10,
-            "connector": "smooth",
-            "data": {
-              "type": "tm.Flow",
               "name": "GET /orders/{order_id}",
               "description": "",
               "outOfScope": false,
@@ -1689,6 +1614,95 @@
                 "y": 550
               }
             ]
+          },
+          {
+            "shape": "flow",
+            "attrs": {
+              "line": {
+                "stroke": "red",
+                "strokeWidth": 2.5,
+                "targetMarker": {
+                  "name": "block"
+                },
+                "sourceMarker": {
+                  "name": ""
+                },
+                "strokeDasharray": null
+              }
+            },
+            "width": 200,
+            "height": 100,
+            "zIndex": 10,
+            "connector": "smooth",
+            "data": {
+              "type": "tm.Flow",
+              "name": "subprocess.run('sh gen.sh \n{file}, shell=True)",
+              "description": "",
+              "outOfScope": false,
+              "isTrustBoundary": false,
+              "reasonOutOfScope": "",
+              "hasOpenThreats": true,
+              "isBidirectional": false,
+              "isEncrypted": false,
+              "isPublicNetwork": false,
+              "protocol": "",
+              "threats": [
+                {
+                  "id": "7179c650-c9b2-4e0e-99e2-5e85d77af459",
+                  "title": "OS Command Injection in PDF Invoice Generator",
+                  "status": "Open",
+                  "severity": "Critical",
+                  "type": "Tampering",
+                  "description": "The file query parameter (GET /invoice/download?file=) is passed without validation into a backend shell invocation (subprocess.run(..., shell=True)). An attacker can append shell command separators (;, &&, |) to execute arbitrary operating system commands on the server host with the privileges of the Flask application process.",
+                  "mitigation": "Provide remediation for this threat or a reason if status is N/A",
+                  "modelType": "STRIDE",
+                  "new": false,
+                  "number": 28,
+                  "score": "9.8"
+                }
+              ],
+              "trustBoundaryIds": [
+                "ce8dfb57-15d1-4bdc-81de-f028c28821b0",
+                "5273a5bc-82cd-48ea-946f-8d51d1e1aa47"
+              ],
+              "threatFrequency": {
+                "tampering": 1,
+                "informationDisclosure": 0,
+                "denialOfService": 0
+              }
+            },
+            "labels": [
+              "subprocess.run('sh gen.sh \n{file}, shell=True)"
+            ],
+            "id": "637d6afc-8e66-4380-a649-6184fff5d076",
+            "source": {
+              "cell": "947b1842-f845-4aad-aa8f-88bf563ecdf6",
+              "port": "6d855a2f-6255-4a42-bd04-a7d5a7b7431d"
+            },
+            "target": {
+              "cell": "5620c3f5-6249-4ca2-89c6-7cf533b90996",
+              "port": "64de717e-2665-4b49-9ed5-bd9c35032c88"
+            },
+            "vertices": [
+              {
+                "x": 60,
+                "y": 850
+              },
+              {
+                "x": 50,
+                "y": 890
+              }
+            ],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
           },
           {
             "position": {
