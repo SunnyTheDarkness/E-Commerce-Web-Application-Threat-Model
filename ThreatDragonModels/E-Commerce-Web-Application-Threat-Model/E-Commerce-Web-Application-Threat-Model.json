@@ -876,7 +876,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Unauthorized Order Data",
+              "name": "Fetch Order Line Items",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -893,7 +893,7 @@
               ]
             },
             "labels": [
-              "Unauthorized Order Data"
+              "Fetch Order Line Items"
             ],
             "id": "63ecd7ec-8b02-49dd-9a36-c97c12a6fab7",
             "source": {
@@ -904,7 +904,17 @@
               "cell": "cacc3525-b47d-4b06-8dfb-fcd6e86a429a",
               "port": "75abe026-6a33-4765-a660-3fd7a9da2f24"
             },
-            "vertices": []
+            "vertices": [],
+            "tools": {
+              "items": [
+                "boundary",
+                "button-remove",
+                "vertices",
+                "source-arrowhead",
+                "target-arrowhead"
+              ],
+              "name": null
+            }
           },
           {
             "shape": "flow",
@@ -1112,7 +1122,7 @@
             "connector": "smooth",
             "data": {
               "type": "tm.Flow",
-              "name": "Raw SQL:\nLIKE \"%(a)%\"\nConcat Query",
+              "name": "Raw SQL:\nLIKE \"%{q}%\"\nConcat Query",
               "description": "",
               "outOfScope": false,
               "isTrustBoundary": false,
@@ -1148,7 +1158,7 @@
               }
             },
             "labels": [
-              "Raw SQL:\nLIKE \"%(a)%\"\nConcat Query"
+              "Raw SQL:\nLIKE \"%{q}%\"\nConcat Query"
             ],
             "id": "1861b3be-4244-4f51-88ef-7f8692174151",
             "source": {
