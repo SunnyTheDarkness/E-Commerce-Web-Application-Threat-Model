@@ -39,8 +39,6 @@ CREATE TABLE IF NOT EXISTS reviews (
     created_at TEXT NOT NULL DEFAULT CURRENT_TIMESTAMP
 );
 
--- id is the sequential key (used by the vulnerable app, enables IDOR)
--- public_id is the UUID (used by the hardened app, control C04)
 CREATE TABLE IF NOT EXISTS orders (
     id         INTEGER PRIMARY KEY AUTOINCREMENT,
     public_id  TEXT NOT NULL UNIQUE,
@@ -61,11 +59,6 @@ CREATE TABLE IF NOT EXISTS order_items (
 
 
 def get_connection(read_only: bool = False) -> sqlite3.Connection:
-    """Open the shop database.
-
-    read_only=True opens it in SQLite's read-only mode. The hardened app uses
-    this for search (control C07, least-privilege DB access).
-    """
     if read_only:
         conn = sqlite3.connect(f"{DB_PATH.as_uri()}?mode=ro", uri=True)
     else:

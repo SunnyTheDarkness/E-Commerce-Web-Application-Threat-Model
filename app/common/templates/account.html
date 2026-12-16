@@ -1,0 +1,10 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>My account</h2>
+<form method="post" action="/account/update">
+  {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+  <p><label>Email <input name="email" value="{{ user.email }}" size="40"></label></p>
+  <p><label>Shipping address <input name="shipping_address" value="{{ user.shipping_address }}" size="40"></label></p>
+  <button>Save changes</button>
+</form>
+{% endblock %}

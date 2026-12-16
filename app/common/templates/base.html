@@ -1,0 +1,33 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>{{ title or "Demo Shop" }}</title>
+  <style>
+    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
+    nav a { margin-right: 1rem; }
+    .banner { background: #fee; border: 1px solid #c00; padding: .5rem; margin-bottom: 1rem; }
+    table { border-collapse: collapse; width: 100%; }
+    td, th { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
+  </style>
+</head>
+<body>
+{% if banner %}<div class="banner">{{ banner }}</div>{% endif %}
+<nav>
+  <a href="/">Shop</a>
+  {% if user %}
+    <a href="/orders">My orders</a>
+    <a href="/account">Account</a>
+    <span>Signed in as {{ user.username }}</span>
+    <form method="post" action="/logout" style="display:inline">
+      {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+      <button>Log out</button>
+    </form>
+  {% else %}
+    <a href="/login">Log in</a>
+  {% endif %}
+</nav>
+<hr>
+{% block content %}{% endblock %}
+</body>
+</html>

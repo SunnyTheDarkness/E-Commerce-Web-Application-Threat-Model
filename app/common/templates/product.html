@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>{{ product.name }}</h2>
+<p>{{ product.description }}</p>
+<p><b>${{ product.price }}</b></p>
+
+<h3>Reviews</h3>
+{% for r in reviews %}
+  <div style="border-top:1px solid #ccc; padding:.5rem 0">
+    <b>{{ r.username }}</b> &mdash; {{ r.rating }}/5
+    <div>{{ r.body }}</div>
+  </div>
+{% else %}
+  <p>No reviews yet.</p>
+{% endfor %}
+
+{% if user %}
+  <h3>Write a review</h3>
+  <form method="post" action="/products/{{ product.id }}/reviews">
+    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+    <p><select name="rating">{% for n in range(5, 0, -1) %}<option>{{ n }}</option>{% endfor %}</select></p>
+    <p><textarea name="body" rows="3" cols="50"></textarea></p>
+    <button>Post review</button>
+  </form>
+{% else %}
+  <p><a href="/login">Log in</a> to write a review.</p>
+{% endif %}
+{% endblock %}

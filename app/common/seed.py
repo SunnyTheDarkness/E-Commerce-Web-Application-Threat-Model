@@ -1,8 +1,10 @@
-"""Create and populate data/shop.db with demo data. Safe to re-run."""
+"""Create and populate data/shop.db with demo data and PDF invoices. Safe to re-run."""
+import gc
 import uuid
 from werkzeug.security import generate_password_hash
 
 from app.common.db import DB_PATH, get_connection, init_db
+from app.common.invoices import generate_invoices
 
 # Demo-only credentials. Never reuse these anywhere real.
 USERS = [
@@ -34,10 +36,30 @@ ORDERS = [  # (user_id, [(product_id, qty), ...])
 ]
 
 
-def seed() -> None:
-    if DB_PATH.exists():
-        DB_PATH.unlink()
+TABLES = ["order_items", "orders", "reviews", "sessions", "products", "users"]
+
+
+def reset_db() -> None:
+    """Empty every table WITHOUT deleting the file.
+
+    Windows refuses to delete a file another connection still has open
+    (WinError 32), so we clear the tables instead.
+    """
+    gc.collect()  # release any connections left open by earlier requests
     init_db()
+    conn = get_connection()
+    try:
+        conn.execute("PRAGMA foreign_keys = OFF")
+        for table in TABLES:
+            conn.execute(f"DELETE FROM {table}")
+        conn.execute("DELETE FROM sqlite_sequence")
+        conn.commit()
+    finally:
+        conn.close()
+
+
+def seed() -> None:
+    reset_db()
     with get_connection() as conn:
         conn.executemany(
             "INSERT INTO users (username, email, shipping_address, password_hash, role) "
@@ -64,6 +86,7 @@ def seed() -> None:
                 "VALUES (?, ?, ?, ?)",
                 [(cur.lastrowid, pid, qty, prices[pid]) for pid, qty in items],
             )
+    generate_invoices()
     print(f"Seeded {DB_PATH}")
 
 

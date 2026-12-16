@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block content %}
+<h2>Order {{ order.ref }}</h2>
+<p>Customer: {{ order.username }} ({{ order.email }})<br>
+   Ship to: {{ order.shipping_address }}</p>
+<table>
+  <tr><th>Item</th><th>Qty</th><th>Unit price</th></tr>
+  {% for i in items %}
+    <tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>${{ i.unit_price }}</td></tr>
+  {% endfor %}
+</table>
+<p>Total: <b>${{ order.total }}</b> ({{ order.status }})</p>
+<p><a href="/invoice/download?file={{ invoice_file }}">Download invoice (PDF)</a></p>
+{% endblock %}
