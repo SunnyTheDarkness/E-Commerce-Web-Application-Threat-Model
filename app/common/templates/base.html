@@ -2,33 +2,51 @@
 <html lang="en">
 <head>
   <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
   <title>{{ title or "Demo Shop" }}</title>
-  <style>
-    body { font-family: system-ui, sans-serif; max-width: 860px; margin: 2rem auto; padding: 0 1rem; }
-    nav a { margin-right: 1rem; }
-    .banner { background: #fee; border: 1px solid #c00; padding: .5rem; margin-bottom: 1rem; }
-    .banner.secure { background: #e8f7ea; border-color: #2e7d32; }
-    table { border-collapse: collapse; width: 100%; }
-    td, th { border: 1px solid #ccc; padding: .3rem .6rem; text-align: left; }
-  </style>
+  <link rel="stylesheet" href="{{ url_for('static', filename='style.css') }}">
 </head>
-<body>
-{% if banner %}<div class="banner {{ banner_class or '' }}">{{ banner }}</div>{% endif %}
-<nav>
-  <a href="/">Shop</a>
-  {% if user %}
-    <a href="/orders">My orders</a>
-    <a href="/account">Account</a>
-    <span>Signed in as {{ user.username }}</span>
-    <form method="post" action="/logout" style="display:inline">
-      {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
-      <button>Log out</button>
-    </form>
-  {% else %}
-    <a href="/login">Log in</a>
-  {% endif %}
-</nav>
-<hr>
-{% block content %}{% endblock %}
+<body class="app-shell {{ build_class }}">
+  <a class="skip-link" href="#main-content">Skip to content</a>
+  <header class="site-header">
+    <div class="header-primary page-width">
+      <a class="brand" href="/" aria-label="Demo Shop home">
+        <span class="brand-mark" aria-hidden="true">D</span>
+        <span>Demo Shop</span>
+      </a>
+      <form class="site-search" action="/search" method="get" role="search">
+        <label class="visually-hidden" for="site-search">Search products</label>
+        <input id="site-search" name="q" value="{{ q|default('') }}" placeholder="Search products">
+        <button type="submit">Search</button>
+      </form>
+      <span class="build-badge">{{ build_label }}</span>
+    </div>
+    <div class="header-secondary page-width">
+      <nav class="primary-nav" aria-label="Primary navigation">
+        <a href="/">Shop</a>
+        {% if user %}
+          <a href="/orders">My orders</a>
+          <a href="/account">Account</a>
+        {% else %}
+          <a href="/login">Log in</a>
+        {% endif %}
+      </nav>
+      {% if user %}
+        <div class="session-nav">
+          <span class="signed-in">Signed in as {{ user.username }}</span>
+          <form method="post" action="/logout" class="logout-form">
+            {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+            <button class="text-button" type="submit">Log out</button>
+          </form>
+        </div>
+      {% endif %}
+    </div>
+  </header>
+  <main id="main-content" class="page-width main-content">
+    {% block content %}{% endblock %}
+  </main>
+  <footer class="site-footer">
+    <div class="page-width">Security demo only</div>
+  </footer>
 </body>
 </html>

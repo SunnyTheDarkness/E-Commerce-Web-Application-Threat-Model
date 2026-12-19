@@ -4,7 +4,7 @@ import sqlite3
 from flask import Blueprint, make_response, redirect, render_template, request
 from werkzeug.security import check_password_hash
 
-from app.common.db import get_connection
+from app.common.db import query_one
 from app.common.session_store import create_session, delete_session
 
 bp = Blueprint("auth", __name__)
@@ -18,17 +18,17 @@ def login():
     username = request.form.get("username", "")
     password = request.form.get("password", "")
 
-    conn = get_connection()
-    conn.create_function("verify_pw", 2, check_password_hash)
     # VULNERABLE (A02 / T01): user input concatenated straight into the SQL string.
     sql = (
         "SELECT id, username FROM users "
         f"WHERE username = '{username}' AND verify_pw(password_hash, '{password}')"
     )
     try:
-        row = conn.execute(sql).fetchone()
-    except sqlite3.Error as exc:
-        return f"Database error: {exc}", 500  # verbose error leaks the query structure
+        row = query_one(
+            sql, configure=lambda conn: conn.create_function("verify_pw", 2, check_password_hash)
+        )
+    except sqlite3.Error:
+        return "Login failed", 500
 
     if row is None:
         return render_template("login.html", error="Invalid credentials"), 401

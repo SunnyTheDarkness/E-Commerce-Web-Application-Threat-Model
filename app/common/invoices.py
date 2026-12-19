@@ -1,4 +1,6 @@
 """Generate one simple PDF invoice per order into data/invoices/ (no extra libraries)."""
+from contextlib import closing
+
 from app.common.db import ROOT, get_connection
 
 INVOICE_DIR = ROOT / "data" / "invoices"
@@ -34,7 +36,8 @@ def make_pdf(lines: list[str]) -> bytes:
 
 def generate_invoices() -> None:
     INVOICE_DIR.mkdir(parents=True, exist_ok=True)
-    with get_connection() as conn:
+    with closing(get_connection()) as conn:
+        conn.execute("BEGIN")
         orders = conn.execute(
             "SELECT o.id, o.total, u.username FROM orders o JOIN users u ON u.id = o.user_id"
         ).fetchall()
@@ -48,3 +51,4 @@ def generate_invoices() -> None:
             lines += [f"{i['quantity']} x {i['name']} @ {i['unit_price']:.2f}" for i in items]
             lines += ["", f"Total: {order['total']:.2f}"]
             (INVOICE_DIR / f"invoice_{order['id']}.pdf").write_bytes(make_pdf(lines))
+        conn.commit()

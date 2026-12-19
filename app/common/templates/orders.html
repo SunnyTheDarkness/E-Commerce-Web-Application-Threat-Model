@@ -1,15 +1,25 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>My orders</h2>
-<table>
-  <tr><th>Order</th><th>Total</th><th>Status</th><th>Placed</th></tr>
-  {% for o in orders %}
-    <tr>
-      <td><a href="/orders/{{ o.ref }}">{{ o.ref }}</a></td>
-      <td>${{ o.total }}</td><td>{{ o.status }}</td><td>{{ o.created_at }}</td>
-    </tr>
-  {% else %}
-    <tr><td colspan="4">No orders yet.</td></tr>
-  {% endfor %}
-</table>
+<section class="page-heading compact-heading">
+  <p class="eyebrow">Your account</p>
+  <h1>My orders</h1>
+  <p class="page-lede">A history of your purchases and their status.</p>
+</section>
+<div class="table-card table-scroll">
+  <table>
+    <thead><tr><th scope="col">Order</th><th scope="col">Total</th><th scope="col">Status</th><th scope="col">Placed</th></tr></thead>
+    <tbody>
+      {% for o in orders %}
+        <tr>
+          <td><a class="order-link" href="/orders/{{ o.ref }}">{{ o.ref }}</a></td>
+          <td>{{ o.total|money }}</td>
+          <td><span class="status-pill">{{ o.status }}</span></td>
+          <td>{{ o.created_at }}</td>
+        </tr>
+      {% else %}
+        <tr><td colspan="4" class="table-empty">No orders yet.</td></tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
 {% endblock %}

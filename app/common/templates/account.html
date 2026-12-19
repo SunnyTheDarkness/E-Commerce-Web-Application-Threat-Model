@@ -1,10 +1,17 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>My account</h2>
-<form method="post" action="/account/update">
-  {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
-  <p><label>Email <input name="email" value="{{ user.email }}" size="40"></label></p>
-  <p><label>Shipping address <input name="shipping_address" value="{{ user.shipping_address }}" size="40"></label></p>
-  <button>Save changes</button>
-</form>
+<section class="centered-form-page">
+  <div class="form-panel account-card">
+    <p class="eyebrow">Your account</p>
+    <h1>Account</h1>
+    <p class="form-intro">Keep your contact and delivery details up to date.</p>
+    {% if error %}<p class="inline-error" role="alert">{{ error }}</p>{% endif %}
+    <form method="post" action="/account/update" class="stacked-form">
+      {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+      <div class="form-field"><label for="email">Email address</label><input id="email" name="email" type="email" value="{{ user.email }}" autocomplete="email"></div>
+      <div class="form-field"><label for="shipping-address">Shipping address</label><input id="shipping-address" name="shipping_address" value="{{ user.shipping_address }}" autocomplete="street-address"></div>
+      <button type="submit">Save changes</button>
+    </form>
+  </div>
+</section>
 {% endblock %}

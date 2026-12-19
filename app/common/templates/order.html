@@ -1,14 +1,24 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Order {{ order.ref }}</h2>
-<p>Customer: {{ order.username }} ({{ order.email }})<br>
-   Ship to: {{ order.shipping_address }}</p>
-<table>
-  <tr><th>Item</th><th>Qty</th><th>Unit price</th></tr>
-  {% for i in items %}
-    <tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>${{ i.unit_price }}</td></tr>
-  {% endfor %}
-</table>
-<p>Total: <b>${{ order.total }}</b> ({{ order.status }})</p>
-<p><a href="/invoice/download?file={{ invoice_file }}">Download invoice (PDF)</a></p>
+<p class="breadcrumb"><a href="/orders">My orders</a><span aria-hidden="true">/</span>Order {{ order.ref }}</p>
+<section class="page-heading compact-heading">
+  <p class="eyebrow">Order details</p>
+  <h1>Order {{ order.ref }}</h1>
+</section>
+<section class="order-summary" aria-label="Order summary">
+  <div><p class="summary-label">Customer</p><p><strong>{{ order.username }}</strong><br>{{ order.email }}</p></div>
+  <div><p class="summary-label">Shipping address</p><p>{{ order.shipping_address }}</p></div>
+  <div><p class="summary-label">Order status</p><p><span class="status-pill">{{ order.status }}</span></p></div>
+  <div><p class="summary-label">Order total</p><p class="summary-total">{{ order.total|money }}</p></div>
+</section>
+<section class="order-items-section" aria-labelledby="items-heading">
+  <div class="section-heading"><h2 id="items-heading">Items</h2></div>
+  <div class="table-card table-scroll">
+    <table>
+      <thead><tr><th scope="col">Item</th><th scope="col">Quantity</th><th scope="col">Unit price</th></tr></thead>
+      <tbody>{% for i in items %}<tr><td>{{ i.name }}</td><td>{{ i.quantity }}</td><td>{{ i.unit_price|money }}</td></tr>{% endfor %}</tbody>
+    </table>
+  </div>
+  <a class="button invoice-button" href="/invoice/download?file={{ invoice_file }}">Download invoice</a>
+</section>
 {% endblock %}

@@ -1,6 +1,7 @@
 """Create and populate data/shop.db with demo data and PDF invoices. Safe to re-run."""
 import gc
 import uuid
+from contextlib import closing
 from werkzeug.security import generate_password_hash
 
 from app.common.db import DB_PATH, get_connection, init_db
@@ -60,32 +61,33 @@ def reset_db() -> None:
 
 def seed() -> None:
     reset_db()
-    with get_connection() as conn:
-        conn.executemany(
-            "INSERT INTO users (username, email, shipping_address, password_hash, role) "
-            "VALUES (?, ?, ?, ?, ?)",
-            [(u, e, a, generate_password_hash(pw), r) for u, e, a, pw, r in USERS],
-        )
-        conn.executemany(
-            "INSERT INTO products (name, description, price, stock) VALUES (?, ?, ?, ?)",
-            PRODUCTS,
-        )
-        conn.executemany(
-            "INSERT INTO reviews (product_id, user_id, rating, body) VALUES (?, ?, ?, ?)",
-            REVIEWS,
-        )
-        prices = {i + 1: p[2] for i, p in enumerate(PRODUCTS)}
-        for user_id, items in ORDERS:
-            total = sum(prices[pid] * qty for pid, qty in items)
-            cur = conn.execute(
-                "INSERT INTO orders (public_id, user_id, total) VALUES (?, ?, ?)",
-                (str(uuid.uuid4()), user_id, round(total, 2)),
+    with closing(get_connection()) as conn:
+        with conn:
+            conn.executemany(
+                "INSERT INTO users (username, email, shipping_address, password_hash, role) "
+                "VALUES (?, ?, ?, ?, ?)",
+                [(u, e, a, generate_password_hash(pw), r) for u, e, a, pw, r in USERS],
             )
             conn.executemany(
-                "INSERT INTO order_items (order_id, product_id, quantity, unit_price) "
-                "VALUES (?, ?, ?, ?)",
-                [(cur.lastrowid, pid, qty, prices[pid]) for pid, qty in items],
+                "INSERT INTO products (name, description, price, stock) VALUES (?, ?, ?, ?)",
+                PRODUCTS,
             )
+            conn.executemany(
+                "INSERT INTO reviews (product_id, user_id, rating, body) VALUES (?, ?, ?, ?)",
+                REVIEWS,
+            )
+            prices = {i + 1: p[2] for i, p in enumerate(PRODUCTS)}
+            for user_id, items in ORDERS:
+                total = sum(prices[pid] * qty for pid, qty in items)
+                cur = conn.execute(
+                    "INSERT INTO orders (public_id, user_id, total) VALUES (?, ?, ?)",
+                    (str(uuid.uuid4()), user_id, round(total, 2)),
+                )
+                conn.executemany(
+                    "INSERT INTO order_items (order_id, product_id, quantity, unit_price) "
+                    "VALUES (?, ?, ?, ?)",
+                    [(cur.lastrowid, pid, qty, prices[pid]) for pid, qty in items],
+                )
     generate_invoices()
     print(f"Seeded {DB_PATH}")
 

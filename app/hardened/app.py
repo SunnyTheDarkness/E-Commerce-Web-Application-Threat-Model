@@ -4,28 +4,44 @@ Run from the repo root:  python -m app.hardened.app
 """
 import os
 import secrets
-from pathlib import Path
 
 from flask import Flask, Response, abort, g, request
 
-from app.common.session_store import get_user_by_session
+from app.common.web import STATIC, TEMPLATES, configure_common_app
 from app.hardened.routes import account, auth, invoice, orders, reviews, search
 from app.hardened.security import audit, csrf, output, sessions
 
-TEMPLATES = Path(__file__).resolve().parents[1] / "common" / "templates"
-BANNER = "HARDENED BUILD - defence in depth enabled (security demo)."
+BLUEPRINTS = (auth, search, reviews, orders, account, invoice)
 STATE_CHANGING = {"POST", "PUT", "PATCH", "DELETE"}
 
 
 def create_app() -> Flask:
-    app = Flask(__name__, template_folder=str(TEMPLATES))
+    app = Flask(
+        __name__, template_folder=str(TEMPLATES), static_folder=str(STATIC), static_url_path="/static"
+    )
     app.config["CSRF_SECRET"] = (os.environ.get("APP_SECRET") or secrets.token_hex(32)).encode()
     app.config["MAX_CONTENT_LENGTH"] = 64 * 1024  # small request bodies only
     output.ensure_autoescape(app)
 
+    def csrf_token_provider():
+        sid = request.cookies.get(sessions.COOKIE_NAME)
+        return (
+            csrf.make_token(app.config["CSRF_SECRET"], sid)
+            if g.get("user") is not None and sid
+            else None
+        )
+
+    configure_common_app(
+        app,
+        cookie_name=sessions.COOKIE_NAME,
+        build_label="HARDENED BUILD",
+        build_class="hardened",
+        blueprints=BLUEPRINTS,
+        csrf_token_provider=csrf_token_provider,
+    )
+
     @app.before_request
-    def load_user_and_check_csrf():
-        g.user = get_user_by_session(request.cookies.get(sessions.COOKIE_NAME))
+    def check_csrf():
         if request.method in STATE_CHANGING:
             if not csrf.same_origin(request):
                 audit.log_event("csrf_blocked", reason="origin_mismatch",
@@ -38,17 +54,6 @@ def create_app() -> Flask:
             ):
                 audit.log_event("csrf_blocked", reason="missing_or_bad_token")
                 abort(403)
-
-    @app.context_processor
-    def inject_globals():
-        sid = request.cookies.get(sessions.COOKIE_NAME)
-        token = (
-            csrf.make_token(app.config["CSRF_SECRET"], sid)
-            if g.get("user") is not None and sid
-            else None
-        )
-        return {"user": g.get("user"), "banner": BANNER, "banner_class": "secure",
-                "csrf_token": token}
 
     app.after_request(output.apply_security_headers)
 
@@ -64,8 +69,6 @@ def create_app() -> Flask:
     for code in messages:
         app.register_error_handler(code, plain_error)
 
-    for module in (auth, search, reviews, orders, account, invoice):
-        app.register_blueprint(module.bp)
     return app
 
 

@@ -1,4 +1,5 @@
 """Shared database layer used by BOTH the vulnerable and hardened apps."""
+from contextlib import closing
 import sqlite3
 from pathlib import Path
 
@@ -68,7 +69,30 @@ def get_connection(read_only: bool = False) -> sqlite3.Connection:
     return conn
 
 
+def query_all(sql: str, params=None, *, configure=None):
+    """Run a query and return all rows, always closing the connection.
+
+    ``params=None`` deliberately executes the SQL string as supplied. The
+    vulnerable app uses that path to keep its SQL injection examples intact.
+    """
+    with closing(get_connection()) as conn:
+        if configure is not None:
+            configure(conn)
+        cursor = conn.execute(sql) if params is None else conn.execute(sql, params)
+        return cursor.fetchall()
+
+
+def query_one(sql: str, params=None, *, configure=None):
+    """Run a query and return one row, always closing the connection."""
+    with closing(get_connection()) as conn:
+        if configure is not None:
+            configure(conn)
+        cursor = conn.execute(sql) if params is None else conn.execute(sql, params)
+        return cursor.fetchone()
+
+
 def init_db() -> None:
     DB_PATH.parent.mkdir(parents=True, exist_ok=True)
-    with get_connection() as conn:
-        conn.executescript(SCHEMA)
+    with closing(get_connection()) as conn:
+        with conn:
+            conn.executescript(SCHEMA)

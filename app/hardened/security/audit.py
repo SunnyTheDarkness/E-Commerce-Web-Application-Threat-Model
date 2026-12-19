@@ -6,6 +6,7 @@ payload containing newlines cannot forge extra log lines.
 """
 import json
 import logging
+from logging.handlers import RotatingFileHandler
 from datetime import datetime, timezone
 
 from flask import g, has_request_context, request
@@ -19,7 +20,9 @@ _logger = logging.getLogger("shop.audit")
 def _ensure_handler() -> None:
     if not _logger.handlers:
         LOG_PATH.parent.mkdir(parents=True, exist_ok=True)
-        handler = logging.FileHandler(LOG_PATH, encoding="utf-8")
+        handler = RotatingFileHandler(
+            LOG_PATH, maxBytes=1_000_000, backupCount=5, encoding="utf-8"
+        )
         handler.setFormatter(logging.Formatter("%(message)s"))
         _logger.addHandler(handler)
         _logger.setLevel(logging.INFO)

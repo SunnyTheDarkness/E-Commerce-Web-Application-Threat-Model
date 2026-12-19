@@ -1,28 +1,54 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>{{ product.name }}</h2>
-<p>{{ product.description }}</p>
-<p><b>${{ product.price }}</b></p>
-
-<h3>Reviews</h3>
-{% for r in reviews %}
-  <div style="border-top:1px solid #ccc; padding:.5rem 0">
-    <b>{{ r.username }}</b> &mdash; {{ r.rating }}/5
-    <div>{{ r.body }}</div>
+<p class="breadcrumb"><a href="/">Shop</a><span aria-hidden="true">/</span>{{ product.name }}</p>
+<section class="product-detail-card">
+  <div class="detail-art">
+    <img src="{{ url_for('static', filename='images/products/product-' ~ product.id ~ '.jpg') }}" alt="{{ product.name }}">
   </div>
-{% else %}
-  <p>No reviews yet.</p>
-{% endfor %}
-
-{% if user %}
-  <h3>Write a review</h3>
-  <form method="post" action="/products/{{ product.id }}/reviews">
-    {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
-    <p><select name="rating">{% for n in range(5, 0, -1) %}<option>{{ n }}</option>{% endfor %}</select></p>
-    <p><textarea name="body" rows="3" cols="50"></textarea></p>
-    <button>Post review</button>
-  </form>
-{% else %}
-  <p><a href="/login">Log in</a> to write a review.</p>
-{% endif %}
+  <div class="detail-copy">
+    <p class="eyebrow">In the collection</p>
+    <h1>{{ product.name }}</h1>
+    <p class="detail-description">{{ product.description }}</p>
+    <p class="detail-price">{{ product.price|money }}</p>
+  </div>
+</section>
+<section class="reviews-section" aria-labelledby="reviews-heading">
+  <div class="section-heading">
+    <div><p class="eyebrow">Customer notes</p><h2 id="reviews-heading">Reviews</h2></div>
+  </div>
+  <div class="review-list">
+    {% for r in reviews %}
+      <article class="review-card">
+        <div class="review-topline">
+          <strong>{{ r.username }}</strong>
+          <span class="review-stars" aria-label="{{ r.rating }} out of 5 stars">{{ "★" * r.rating }}{{ "☆" * (5-r.rating) }}</span>
+        </div>
+        <p class="review-body">{{ r.body }}</p>
+      </article>
+    {% else %}
+      <p class="quiet-note">No reviews yet.</p>
+    {% endfor %}
+  </div>
+  {% if user %}
+    <section class="form-panel review-form-panel" aria-labelledby="review-form-heading">
+      <h3 id="review-form-heading">Write a review</h3>
+      <form method="post" action="/products/{{ product.id }}/reviews" class="stacked-form">
+        {% if csrf_token %}<input type="hidden" name="csrf_token" value="{{ csrf_token }}">{% endif %}
+        <div class="form-field">
+          <label for="rating">Rating</label>
+          <select id="rating" name="rating">
+            {% for n in range(5, 0, -1) %}<option value="{{ n }}">{{ n }} out of 5 stars</option>{% endfor %}
+          </select>
+        </div>
+        <div class="form-field">
+          <label for="review-body">Your review</label>
+          <textarea id="review-body" name="body" rows="4"></textarea>
+        </div>
+        <button type="submit">Post review</button>
+      </form>
+    </section>
+  {% else %}
+    <p class="login-prompt"><a href="/login">Log in</a> to write a review.</p>
+  {% endif %}
+</section>
 {% endblock %}

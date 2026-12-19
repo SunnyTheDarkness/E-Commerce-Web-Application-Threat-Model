@@ -26,6 +26,14 @@ def test_legitimate_login_and_search(client):
     assert b"Wireless Mouse" in client.get("/search", query_string={"q": "mouse"}).data
 
 
+def test_vulnerable_build_serves_shared_storefront_stylesheet(client):
+    page = client.get("/").get_data(as_text=True)
+    stylesheet = client.get("/static/style.css")
+    assert "VULNERABLE BUILD" in page
+    assert 'href="/static/style.css"' in page
+    assert stylesheet.status_code == 200 and len(stylesheet.data) < 10_000
+
+
 def test_wrong_password_rejected(client):
     assert login(client, "alice", "wrong").status_code == 401
 

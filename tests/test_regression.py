@@ -2,9 +2,13 @@
 
     python -m pytest tests/test_regression.py -v
 """
+from contextlib import closing
+
 import pytest
 
+from app.common.db import get_connection
 from app.common.seed import seed
+from app.common.session_store import create_session, get_user_by_session
 from app.hardened.app import create_app
 from tests.helpers import csrf_token, login, order_ref
 
@@ -90,3 +94,29 @@ def test_account_update_rejects_invalid_email(client):
     r = client.post("/account/update",
                     data={"email": "not-an-email", "shipping_address": "99 New Street", "csrf_token": token})
     assert r.status_code == 400
+
+
+def test_expired_sessions_are_purged_during_login(client):
+    expired_sid = "expired-session-test"
+    with closing(get_connection()) as conn:
+        with conn:
+            conn.execute(
+                "INSERT INTO sessions (id, user_id, expires_at) VALUES (?, ?, ?)",
+                (expired_sid, 1, "2000-01-01 00:00:00"),
+            )
+
+    assert login(client, "alice", "alice-demo-pw").status_code == 302
+    with closing(get_connection()) as conn:
+        assert conn.execute("SELECT 1 FROM sessions WHERE id = ?", (expired_sid,)).fetchone() is None
+
+
+def test_session_user_does_not_include_password_hash(client):
+    user = get_user_by_session(create_session(1))
+    assert user is not None
+    assert "password_hash" not in user.keys()
+
+
+def test_catalog_prices_use_money_format(client):
+    page = client.get("/").get_data(as_text=True)
+    assert "$79.50" in page
+    assert "$129.00" in page

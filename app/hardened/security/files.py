@@ -10,8 +10,8 @@ import subprocess
 import sys
 
 from app.common.db import ROOT
+from app.common.invoices import INVOICE_DIR
 
-INVOICE_DIR = (ROOT / "data" / "invoices").resolve()
 FILENAME = re.compile(r"invoice_(\d{1,9})\.pdf")
 
 
@@ -25,7 +25,7 @@ def safe_invoice_path(name: str):
     if not match:
         raise InvalidInvoice("filename not allowed")
     path = (INVOICE_DIR / name).resolve()
-    if not path.is_relative_to(INVOICE_DIR) or not path.is_file():
+    if not path.is_relative_to(INVOICE_DIR.resolve()) or not path.is_file():
         raise InvalidInvoice("outside sandbox or missing")
     return int(match.group(1)), path
 

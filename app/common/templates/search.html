@@ -1,21 +1,33 @@
 {% extends "base.html" %}
 {% block content %}
-<h2>Catalog</h2>
-<form action="/search" method="get">
-  <input name="q" value="{{ q }}" placeholder="Search products">
-  <button>Search</button>
-</form>
-<br>
-<table>
-  <tr><th>Name</th><th>Description</th><th>Price</th></tr>
-  {% for p in products %}
-    <tr>
-      <td><a href="/products/{{ p.id }}">{{ p.name }}</a></td>
-      <td>{{ p.description }}</td>
-      <td>{{ p.price }}</td>
-    </tr>
-  {% else %}
-    <tr><td colspan="3">No results</td></tr>
-  {% endfor %}
-</table>
+<section class="page-heading">
+  <p class="eyebrow">Storefront</p>
+  <h1>Find what you need</h1>
+  <p class="page-lede">Thoughtful everyday essentials, ready for your workspace.</p>
+</section>
+{% if products %}
+  <section class="product-grid" aria-label="Products">
+    {% for p in products %}
+      <article class="product-card">
+        <div class="product-art">
+          <img src="{{ url_for('static', filename='images/products/product-' ~ p.id ~ '.jpg') }}" alt="{{ p.name }}" loading="lazy">
+        </div>
+        <div class="product-card-body">
+          <h2><a href="/products/{{ p.id }}">{{ p.name }}</a></h2>
+          <p class="product-description">{{ p.description }}</p>
+          <div class="product-card-footer">
+            <strong class="price">{{ p.price|money }}</strong>
+            <a class="button button-secondary" href="/products/{{ p.id }}">View</a>
+          </div>
+        </div>
+      </article>
+    {% endfor %}
+  </section>
+{% else %}
+  <section class="empty-state" aria-labelledby="empty-heading">
+    <span class="empty-mark" aria-hidden="true">⌕</span>
+    <h2 id="empty-heading">No results</h2>
+    <p>Try another search to find an item in the catalog.</p>
+  </section>
+{% endif %}
 {% endblock %}

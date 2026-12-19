@@ -4,10 +4,10 @@ import sys
 
 from flask import Blueprint, Response, request, send_file
 
-from app.common.db import ROOT
+from app.common.invoices import INVOICE_DIR
 
 bp = Blueprint("invoice", __name__)
-INVOICE_DIR = ROOT / "data" / "invoices"
+ROOT = INVOICE_DIR.parents[1]
 
 
 @bp.route("/invoice/download")

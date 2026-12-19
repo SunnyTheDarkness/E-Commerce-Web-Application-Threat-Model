@@ -80,6 +80,34 @@ def test_a04_csp_blocks_inline_script(client):
     assert client.get("/").headers["X-Content-Type-Options"] == "nosniff"
 
 
+def test_hardened_csp_allows_styles_only_from_self(client):
+    csp = client.get("/").headers["Content-Security-Policy"]
+    style_source = next(part.strip() for part in csp.split(";") if part.strip().startswith("style-src "))
+    assert style_source == "style-src 'self'"
+    assert "'unsafe-inline'" not in csp
+
+
+def test_authenticated_html_is_not_stored(client):
+    login(client, "alice", "alice-demo-pw")
+    response = client.get("/account")
+    assert response.status_code == 200
+    assert "no-store" in response.headers["Cache-Control"]
+
+
+def test_static_assets_are_cached_for_one_hour(client):
+    response = client.get("/static/style.css")
+    assert response.status_code == 200
+    assert "max-age=3600" in response.headers["Cache-Control"]
+
+
+def test_shared_ui_links_external_css_without_inline_assets(client):
+    page = client.get("/").get_data(as_text=True)
+    assert 'href="/static/style.css"' in page
+    assert "<style" not in page and "<script" not in page and "style=" not in page
+    assert "HARDENED BUILD" in page
+    assert len(client.get("/static/style.css").data) < 10_000
+
+
 # ---- A07: cookie flags (contributing weakness of T02) ----
 def test_a07_cookie_is_httponly_and_samesite_strict(client):
     cookie = login(client, "alice", "alice-demo-pw").headers["Set-Cookie"].lower()

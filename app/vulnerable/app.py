@@ -2,30 +2,25 @@
 
 Run from the repo root:  python -m app.vulnerable.app
 """
-from pathlib import Path
+from flask import Flask
 
-from flask import Flask, g, request
-
-from app.common.session_store import get_user_by_session
+from app.common.web import STATIC, TEMPLATES, configure_common_app
 from app.vulnerable.routes import account, auth, invoice, orders, reviews, search
 
-TEMPLATES = Path(__file__).resolve().parents[1] / "common" / "templates"
-BANNER = "INTENTIONALLY VULNERABLE BUILD - security demo only. Never expose to a network."
+BLUEPRINTS = (auth, search, reviews, orders, account, invoice)
 
 
 def create_app() -> Flask:
-    app = Flask(__name__, template_folder=str(TEMPLATES))
-
-    @app.before_request
-    def load_user():
-        g.user = get_user_by_session(request.cookies.get("sid"))
-
-    @app.context_processor
-    def inject_globals():
-        return {"user": g.get("user"), "banner": BANNER}
-
-    for module in (auth, search, reviews, orders, account, invoice):
-        app.register_blueprint(module.bp)
+    app = Flask(
+        __name__, template_folder=str(TEMPLATES), static_folder=str(STATIC), static_url_path="/static"
+    )
+    configure_common_app(
+        app,
+        cookie_name="sid",
+        build_label="VULNERABLE BUILD",
+        build_class="vulnerable",
+        blueprints=BLUEPRINTS,
+    )
     return app
 
 
