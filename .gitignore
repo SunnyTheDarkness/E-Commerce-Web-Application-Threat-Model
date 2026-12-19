@@ -6,3 +6,4 @@ data/shop.db
 data/invoices/*.pdf
 .env
 .vscode/
+data/audit.log
