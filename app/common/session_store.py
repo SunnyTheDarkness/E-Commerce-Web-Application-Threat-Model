@@ -8,7 +8,7 @@ from contextlib import closing
 import secrets
 from datetime import datetime, timedelta, timezone
 
-from app.common.db import get_connection, query_one
+from app.common.db import get_connection
 
 SESSION_HOURS = 2
 
@@ -38,12 +38,13 @@ def purge_expired_sessions() -> None:
 def get_user_by_session(sid):
     if not sid:
         return None
-    return query_one(
-        "SELECT u.id, u.username, u.email, u.shipping_address "
-        "FROM sessions s JOIN users u ON u.id = s.user_id "
-        "WHERE s.id = ? AND s.expires_at > datetime('now')",
-        (sid,),
-    )
+    with closing(get_connection(read_only=True)) as conn:
+        return conn.execute(
+            "SELECT u.id, u.username, u.email, u.shipping_address "
+            "FROM sessions s JOIN users u ON u.id = s.user_id "
+            "WHERE s.id = ? AND s.expires_at > datetime('now')",
+            (sid,),
+        ).fetchone()
 
 
 def delete_session(sid) -> None:

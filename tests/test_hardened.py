@@ -3,13 +3,16 @@
 Run from the repo root (stop any running server first):
     python -m pytest tests/test_hardened.py -v
 """
+import json
 import sqlite3
 from contextlib import closing
+from logging.handlers import RotatingFileHandler
 
 import pytest
 
 from app.common.db import get_connection
 from app.common.seed import seed
+from app.common.session_store import get_user_by_session
 from app.hardened.app import create_app
 from app.hardened.security import audit, db_access
 from tests.helpers import csrf_token, login, order_ref
@@ -50,10 +53,47 @@ def test_a02_login_injection_rejected(client):
     assert "sid_h" not in r.headers.get("Set-Cookie", "")
 
 
+def test_a02_login_without_origin_or_referer_is_blocked(client):
+    r = client.post("/login", data={"username": "alice", "password": "alice-demo-pw"})
+    assert r.status_code == 403
+    assert r.data == b"Request blocked."
+    assert "sid_h" not in r.headers.get("Set-Cookie", "")
+
+
 def test_c07_read_connection_cannot_write(client):
     with closing(db_access.read_conn()) as conn:
         with pytest.raises(sqlite3.OperationalError):
             conn.execute("DELETE FROM products")
+
+
+def test_hardened_login_rotates_existing_session(client):
+    assert login(client, "alice", "alice-demo-pw").status_code == 302
+    old_sid = client.get_cookie("sid_h").value
+
+    token = csrf_token(client, "/login")
+    response = client.post(
+        "/login",
+        data={"username": "alice", "password": "alice-demo-pw", "csrf_token": token},
+        headers={"Origin": "http://localhost"},
+    )
+    assert response.status_code == 302
+    new_sid = client.get_cookie("sid_h").value
+
+    assert new_sid != old_sid
+    assert get_user_by_session(old_sid) is None
+    assert get_user_by_session(new_sid)["username"] == "alice"
+
+
+def test_audit_log_is_json_lines_clips_values_and_rotates():
+    audit.log_event("audit_test", payload="x" * 250)
+    entry = json.loads(audit.LOG_PATH.read_text(encoding="utf-8").splitlines()[-1])
+    assert entry["event"] == "audit_test"
+    assert len(entry["payload"]) == 200
+
+    audit._ensure_handler()
+    handler = next(item for item in audit._logger.handlers if isinstance(item, RotatingFileHandler))
+    assert handler.maxBytes == 1_000_000
+    assert handler.backupCount == 5
 
 
 # ---- T02 / A04: stored XSS (C06 + C02 + CSP) ----

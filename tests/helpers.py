@@ -8,7 +8,11 @@ TOKEN = re.compile(r'name="csrf_token" value="([0-9a-f]+)"')
 
 
 def login(client, username, password):
-    return client.post("/login", data={"username": username, "password": password})
+    return client.post(
+        "/login",
+        data={"username": username, "password": password},
+        headers={"Origin": "http://localhost"},
+    )
 
 
 def csrf_token(client, path="/account"):

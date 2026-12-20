@@ -43,6 +43,11 @@ def create_app() -> Flask:
     @app.before_request
     def check_csrf():
         if request.method in STATE_CHANGING:
+            if request.endpoint == "auth.login" and not (
+                request.headers.get("Origin") or request.headers.get("Referer")
+            ):
+                audit.log_event("csrf_blocked", reason="missing_origin")
+                abort(403)
             if not csrf.same_origin(request):
                 audit.log_event("csrf_blocked", reason="origin_mismatch",
                                 origin=request.headers.get("Origin", ""))
