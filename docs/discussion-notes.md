@@ -8,3 +8,6 @@ Use these limitations and tradeoffs in the report discussion:
 - The demo has no password reset or account registration flow.
 - The local demo runs over HTTP. The hardened session cookie's `Secure` flag is disabled by default and should be enabled behind HTTPS.
 - `SameSite=Strict` can cause a small usability cost because a session cookie is omitted when a user follows a link from another site.
+- The CSRF secret is generated at app startup unless `APP_SECRET` is set. Forms opened before a restart then fail token validation; a real deployment should configure a persistent secret.
+- The audit log is a local text file at `data/audit.log`, so anyone with server access can edit it. A real system should send logs to a separate append-only store.
+- Sessions, users, and orders share the same SQLite database file. The application has no separate storage boundary for these different sensitivity levels.
