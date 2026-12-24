@@ -59,6 +59,8 @@ See [the STRIDE table](docs/threat-model/stride-table.md) for impact categories 
 
 ## Threat model diagrams
 
+The threat model diagrams are authored in draw.io (diagrams.net) and exported as PNG files for display here.
+
 ### Unmitigated build
 
 ![Unmitigated threat model diagram](docs/threat-model/unmitigated.png)

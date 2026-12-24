@@ -1,7 +1,5 @@
 # Discussion notes
-
 Use these limitations and tradeoffs in the report discussion:
-
 - SQLite has no database roles. Read-only connections constrain some read paths, but they do not create per-user or per-role database permissions.
 - Tag stripping is weak by itself. Review sanitization is a supplementary measure alongside template escaping and the Content Security Policy.
 - Login has no rate limiting, so repeated password guesses are not throttled.
